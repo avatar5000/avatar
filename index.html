@@ -539,7 +539,7 @@ function renderHome(){
   renderTitles(lv);
   $('#cnt').textContent=PH.length+'장';
   const pp=profilePhoto();
-  $('#photo').innerHTML=pp?`<img src="${pp.data}" alt="내 프로필 사진" style="${cropStyle(pp.id)}"><span class="badge">${md(pp.date)}${pp.date===TODAY?' · 오늘':''}</span>`:`<span class="empty"><b>+</b>프로필 사진 올리기<br><span style="font-size:13px;opacity:.85">오운완이나 원하는 사진</span></span>`;
+  $('#photo').innerHTML=pp?`<img src="${pp.data}" alt="내 프로필 사진" style="${cropStyle(pp.id)}">`:`<span class="empty"><b>+</b>프로필 사진 올리기<br><span style="font-size:13px;opacity:.85">오운완이나 원하는 사진</span></span>`;
   $('#ttl').style.display='none';$('#ptl').textContent=titleOf(xpInfo(TODAY).lv);
   const sl=(S.logs[addD(TODAY,-1)]||{}).sleep,shotToday=PH.some(p=>p.date===TODAY);
   let msg;
