@@ -58,7 +58,7 @@ button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 16px
 .mut{color:var(--mut);font-size:14px}
 </style>
 <div class="app">
-  <div class="top"><h1 id="hello">오늘도 한 걸음</h1><button class="tbtn" id="titleBtn" aria-haspopup="dialog">칭호</button></div>
+  <div class="top"><h1 id="hello">오늘도 한 걸음</h1><div class="row" style="flex-wrap:nowrap;gap:6px"><button class="tbtn" id="titleBtn" aria-haspopup="dialog">칭호</button><button class="tbtn" data-go="me" aria-label="내 정보" style="width:38px;padding:0;display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></button></div></div>
 
   <section class="view on" id="v-home">
     <div class="stage">
@@ -209,6 +209,37 @@ button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 16px
     </div>
   </section>
 
+  <style>
+  .seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:12px}
+  .seg2 button{min-height:40px;background:transparent;color:var(--mut)}.seg2 button.on{background:var(--ink);color:var(--bg)}
+  .fr{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.fr:first-child{border-top:0}
+  .av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:18px;color:#333;background:#ffd6c9;background-size:cover;background-position:center}
+  .av.done{box-shadow:0 0 0 3px var(--acc)}
+  .fr .nm{flex:1;min-width:0;display:grid;gap:2px}.fr .nm strong{font-size:16px}.fr .nm span{font-size:13px;color:var(--mut)}
+  .chip{display:inline-block;background:#111;color:#fff;border-radius:12px;padding:1px 8px;font-size:12px;font-weight:700;margin-left:4px;vertical-align:1px}
+  .ibtn{width:44px;height:44px;padding:0;border-radius:12px;background:var(--bg);color:var(--ink);display:grid;place-items:center;flex:none}
+  .ibtn.on{background:var(--acc);color:#fff}
+  .sbtn{min-height:40px;border-radius:10px;font-size:14px;padding:0 12px;background:var(--ink);color:var(--bg);flex:none}.sbtn.off{background:var(--bg);color:var(--mut);border:1px solid var(--line)}
+  .rk{display:flex;gap:10px;align-items:center;padding:10px;border-radius:14px;margin-top:6px;background:var(--bg)}.rk.me{background:#111;color:#fff}
+  .rk .rn{width:26px;flex:none;text-align:center;font-family:"Black Han Sans";font-weight:400;font-size:20px;color:var(--mut)}.rk .rn.gold{color:var(--acc)}
+  .rk .rx{flex:1;min-width:0;display:grid}.rk .rx span{font-size:13px;opacity:.75}.rk em{font-style:normal;font-family:"Black Han Sans";font-size:18px;white-space:nowrap}
+  </style>
+  <section class="view" id="v-friends">
+    <div class="sec">
+      <div class="seg2"><button class="on" data-ft="list">친구</button><button data-ft="rank">이번 주 랭킹</button></div>
+      <div id="fList">
+        <div class="card"><h2>친구 찾기</h2>
+          <div class="row" style="flex-wrap:nowrap"><input id="fq" placeholder="닉네임 검색" autocomplete="off"><button class="btn2" id="fqBtn" style="flex:none;white-space:nowrap">검색</button></div>
+          <div id="fRes"></div>
+        </div>
+        <div class="card" id="reqCard" style="display:none"><h2>받은 친구 요청</h2><div id="reqList"></div></div>
+        <div class="card" id="cheerCard" style="display:none"><h2>오늘 받은 응원</h2><p class="mut" id="cheerTxt" style="margin:0"></p></div>
+        <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><h2 style="margin:0" id="fTitle">친구</h2><button class="sbtn off" id="fRefresh">새로고침</button></div><div id="friendList"></div></div>
+      </div>
+      <div id="fRank" style="display:none"><div class="card"><h2>이번 주 랭킹</h2><p class="mut" style="margin:-4px 0 6px">월요일에 초기화 · 이번 주 XP 기준</p><div id="rankList"></div></div></div>
+    </div>
+  </section>
+
   <section class="view" id="v-album">
     <div class="sec">
       <div class="card"><h2>오운완 앨범</h2>
@@ -253,7 +284,7 @@ button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 16px
   .viewer .acts button{background:rgba(255,255,255,.15);color:#fff;padding:0 6px}
   .viewer .acts .pri{background:var(--acc)}
   </style>
-  <nav class="tabs"><button data-go="home" class="on">홈</button><button data-go="log">기록</button><button data-go="diet">식단</button><button data-go="album">앨범</button><button data-go="me">내 정보</button></nav>
+  <nav class="tabs"><button data-go="home" class="on">홈</button><button data-go="log">기록</button><button data-go="diet">식단</button><button data-go="friends">친구</button><button data-go="album">앨범</button></nav>
   <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="사진 보기">
     <div class="vimg"><img id="vImg" alt=""><button class="nav" id="vPrev" style="left:8px" aria-label="이전">‹</button><button class="nav" id="vNext" style="right:8px" aria-label="다음">›</button></div>
     <div class="vbar">
@@ -261,7 +292,7 @@ button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 16px
       <div class="acts"><button class="pri" id="vProfile">프로필로</button><button id="vDel">삭제</button><button id="vClose">닫기</button></div>
     </div>
   </div>
-  <div class="sheet" id="titleSheet" role="dialog" aria-modal="true" aria-label="칭호"><div class="in"><div class="hd"><h2 style="font-size:22px">칭호</h2><button class="x" id="titleClose" aria-label="닫기">✕</button></div><div class="tl" id="titles"></div><p class="mut" style="margin:10px 0 0">XP: 근력 1세트 10 · 유산소 1분 1 · 단백질 목표 달성 20 · 7시간 수면 20 · 오운완 사진 20</p></div></div>
+  <div class="sheet" id="titleSheet" role="dialog" aria-modal="true" aria-label="칭호"><div class="in"><div class="hd"><h2 style="font-size:22px">칭호</h2><button class="x" id="titleClose" aria-label="닫기">✕</button></div><div class="tl" id="titles"></div><p class="mut" style="margin:10px 0 0">XP: 근력 1세트 10 · 유산소 1분 1 · 단백질 목표 달성 20 · 7시간 수면 20 · 오운완 사진 20 · 친구 응원 받기 5</p></div></div>
   <style>
   .gate{position:fixed;inset:0;z-index:40;background:#ff5b37;color:#fff;display:none;flex-direction:column;justify-content:flex-end}
   .gate.on{display:flex}
@@ -297,8 +328,8 @@ const TODAY=fmt(new Date());
 const EX={'레그프레스':'legs','핵스쿼트':'legs','스쿼트':'legs','런지':'legs','레그익스텐션':'legs','벤치프레스':'chest','덤벨프레스':'chest','푸시업':'chest','체스트플라이':'chest','데드리프트':'back','랫풀다운':'back','바벨로우':'back','풀업':'back','숄더프레스':'shoulder','사이드레터럴레이즈':'shoulder','바벨컬':'arm','덤벨컬':'arm','케이블푸시다운':'arm','플랭크':'core','크런치':'core','레그레이즈':'core'};
 const CARDIO=['런닝','런닝머신','걷기','수영','테니스','사이클','스피닝','줄넘기','등산','배드민턴','축구','농구','골프','복싱','천국의 계단','로잉머신'];
 const PARTS={shoulder:'어깨',chest:'가슴',back:'등',legs:'하체',arm:'팔',core:'복근'};
-const TITLES=[[1,'헬린이'],[10,'운동 까불이 1호봉'],[20,'운동 까불이 2호봉'],[30,'운동 까불이 3호봉'],[40,'운동 까불이 4호봉'],[50,'운동 까불이 5호봉'],[60,'몸짱 1호봉'],[70,'몸짱 2호봉'],[80,'몸짱 3호봉'],[90,'운동의 신'],[100,'아저씨']];
-const titleName=t=>t==='아저씨'&&S.P.sex==='f'?'아줌마':t;
+const TITLES=[[1,'헬린이'],[10,'헬스장 까불이 1호봉'],[20,'헬스장 까불이 2호봉'],[30,'헬스장 까불이 3호봉'],[40,'헬스장 까불이 4호봉'],[50,'헬스장 까불이 5호봉'],[60,'헬창 1호봉'],[70,'헬창 2호봉'],[80,'헬창 3호봉'],[90,'헬스의 신'],[100,'헬스장 고인물']];
+const titleName=t=>t;
 const titleOf=lv=>titleName(TITLES.filter(t=>lv>=t[0]).at(-1)[1]);
 const need=l=>100+l*10;
 /* 100g당 [탄수화물, 단백질, 지방, kcal] · 일반적인 대략값 */
@@ -332,10 +363,25 @@ const auth=firebase.auth(),fs=firebase.firestore();
 try{fs.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}
 let UID=null,snap={};
 const uref=()=>fs.collection('users').doc(UID);
+const CH={};let thumbFor=null,thumbData=null;
+const monday=()=>{const d=new Date();const k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return fmt(d)};
+function makeThumb(){const p=PH.find(q=>q.id===S.P.profile);if(!p){thumbFor=null;thumbData=null;return}
+  if(thumbFor===p.id)return;thumbFor=p.id;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=96;const s=Math.min(im.width,im.height);
+  c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,96,96);thumbData=c.toDataURL('image/jpeg',.7);if(UID)uref().set({thumb:thumbData},{merge:true}).catch(()=>{})};im.src=p.data}
+function pubStats(){
+  let wx=0;const mk=monday();try{for(const d of Object.keys(S.logs))if(d>=mk&&d<=TODAY)wx+=xpDay(d,S.logs[d])}catch(e){}
+  let run=0;try{run=streakInfo().run}catch(e){}
+  const L=S.logs[TODAY],sets=L?L.workouts.reduce((a,w)=>a+w.sets,0):0,cm=L?(L.cardio||[]).reduce((a,c)=>a+c.min,0):0;
+  const parts=L?[...new Set(L.workouts.map(w=>PARTS[w.part||EX[w.name]]).filter(Boolean))].join('·'):'';
+  const cn=L&&L.cardio&&L.cardio[0]?L.cardio[0].name:'';
+  let today='';if(L&&worked(L))today=[parts&&`${parts} ${sets}세트`,cm&&`${cn}${L.cardio.length>1?' 외':''} ${hm(cm)}`].filter(Boolean).join(' · ');
+  makeThumb();
+  const o={weekKey:mk,weekXp:wx,streak:run,todayKey:TODAY,todayDone:!!(L&&worked(L)),todayText:today};if(!S.P.profile)o.thumb=null;else if(thumbData)o.thumb=thumbData;return o;
+}
 function cloudSave(){
   if(!UID)return;
   let lv=1;try{lv=xpInfo(TODAY).lv}catch(e){}
-  uref().set({nickname:S.P.name||'',sex:S.P.sex==='f'?'f':'m',height:S.P.height,weight:S.P.weight,profile:S.P.profile||null,level:lv,updated:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(()=>{});
+  uref().set({nickname:S.P.name||'',sex:S.P.sex==='f'?'f':'m',height:S.P.height,weight:S.P.weight,profile:S.P.profile||null,level:lv,...pubStats(),updated:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(()=>{});
   const b=fs.batch();let n=0;
   for(const [d,L] of Object.entries(S.logs)){const j=JSON.stringify(L);if(snap[d]!==j){b.set(uref().collection('logs').doc(d),JSON.parse(j));snap[d]=j;n++}}
   for(const d of Object.keys(snap))if(!S.logs[d]){b.delete(uref().collection('logs').doc(d));delete snap[d];n++}
@@ -357,6 +403,7 @@ async function loadCloud(){
     S.logs={};lg.forEach(x=>{S.logs[x.id]=x.data()});fixLogs();snap={};for(const k in S.logs)snap[k]=JSON.stringify(S.logs[k])}
   else{snap={}}
   PH=[];ph.forEach(x=>PH.push({id:x.id,...x.data()}));
+  try{const cs=await fs.collection('cheers').where('to','==',UID).get();for(const k in CH)delete CH[k];cs.forEach(x=>{const d=x.data().day;CH[d]=(CH[d]||0)+1})}catch(e){}
   try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
   return !!(u.exists&&u.data().nickname);
 }
@@ -388,7 +435,8 @@ function growth(upTo){
   }return g;
 }
 function xpDay(d,L){if(!L)return 0;const {p}=nutri(L),sets=L.workouts.reduce((a,w)=>a+w.sets,0),cm=(L.cardio||[]).reduce((a,c)=>a+c.min,0);
-  let x=Math.min(40,sets)*10+Math.min(120,cm);if(!worked(L))return 0;if(L.meals.length&&p>=S.P.weight*1.6)x+=20;if(L.sleep>=7)x+=20;if(PH.some(q=>q.date===d))x+=20;return x}
+  let x=Math.min(40,sets)*10+Math.min(120,cm);if(!worked(L))return cheerXp(d);x+=cheerXp(d);if(L.meals.length&&p>=S.P.weight*1.6)x+=20;if(L.sleep>=7)x+=20;if(PH.some(q=>q.date===d))x+=20;return x}
+const cheerXp=d=>Math.min(50,(CH[d]||0)*5);
 function xpInfo(upTo){let xp=0;for(const d of Object.keys(S.logs))if(d<=upTo)xp+=xpDay(d,S.logs[d]);let lv=1,r=xp;while(lv<100&&r>=need(lv)){r-=need(lv);lv++}return{xp,lv,cur:r,next:lv<100?need(lv):0}}
 function streakInfo(){
   const ds=Object.keys(S.logs).filter(d=>worked(S.logs[d])||S.logs[d].cheat).sort();
@@ -506,6 +554,69 @@ $('#titleBtn').addEventListener('click',()=>{$('#titleSheet').classList.add('on'
 $('#titleClose').addEventListener('click',()=>$('#titleSheet').classList.remove('on'));
 $('#titleSheet').addEventListener('click',e=>{if(e.target.id==='titleSheet')e.target.classList.remove('on')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#titleSheet').classList.remove('on')});
+
+/* ---------- 친구 ---------- */
+let FR=[],REQ_IN=[],REQ_OUT=new Set(),MYCHEER=new Set(),CHEER_IN=[],frLoaded=false,frBusy=false;
+const pairId=(a,b)=>[a,b].sort().join('_');
+const avHtml=u=>`<div class="av${u.todayKey===TODAY&&u.todayDone?' done':''}" ${u.thumb?`style="background-image:url('${esc(u.thumb)}')"`:''}>${u.thumb?'':esc((u.nickname||'?')[0])}</div>`;
+async function loadFriends(){
+  if(!UID||frBusy)return;frBusy=true;
+  try{
+    const [fs1,rin,rout,cout,cin]=await Promise.all([
+      fs.collection('friendships').where('users','array-contains',UID).get(),
+      fs.collection('requests').where('to','==',UID).get(),
+      fs.collection('requests').where('from','==',UID).get(),
+      fs.collection('cheers').where('from','==',UID).where('day','==',TODAY).get(),
+      fs.collection('cheers').where('to','==',UID).where('day','==',TODAY).get()]);
+    const ids=[];fs1.forEach(x=>{const o=x.data().users.find(u=>u!==UID);if(o)ids.push(o)});
+    const docs=await Promise.all(ids.map(id=>fs.collection('users').doc(id).get()));
+    FR=docs.filter(d=>d.exists).map(d=>({uid:d.id,...d.data()}));
+    REQ_IN=[];rin.forEach(x=>{if(!ids.includes(x.data().from))REQ_IN.push({id:x.id,...x.data()})});
+    REQ_OUT=new Set();rout.forEach(x=>REQ_OUT.add(x.data().to));
+    MYCHEER=new Set();cout.forEach(x=>MYCHEER.add(x.data().to));
+    CHEER_IN=[];cin.forEach(x=>CHEER_IN.push(x.data().fromName||'친구'));
+    frLoaded=true;
+  }catch(e){toast('친구 정보를 못 불러왔어. 보안 규칙을 새로 넣었는지 확인해줘')}
+  frBusy=false;renderFriends();
+}
+function subOf(u){if(u.todayKey===TODAY&&u.todayDone)return'오늘 오운완'+(u.todayText?' · '+u.todayText:'');return`아직 · ${u.streak||0}일 연속`}
+function renderFriends(){
+  $('#fTitle').textContent=`친구 ${FR.length}`;
+  $('#friendList').innerHTML=!frLoaded?'<p class="mut">불러오는 중…</p>':FR.length?[...FR].sort((a,b)=>(b.todayKey===TODAY&&b.todayDone)-(a.todayKey===TODAY&&a.todayDone)).map(u=>{const on=MYCHEER.has(u.uid);
+    return`<div class="fr">${avHtml(u)}<div class="nm"><strong>${esc(u.nickname||'')}<span class="chip">${esc(titleOf(u.level||1))}</span></strong><span>${esc(subOf(u))}</span></div>
+    <button class="ibtn${on?' on':''}" data-cheer="${esc(u.uid)}" aria-label="${on?'오늘 응원함':'응원하기'}" ${on?'disabled':''}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H4v-9h3zM7 11l4-7c1.7 0 2.6 1.3 2.2 3L12.6 10H19a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.8 20H7"/></svg></button>
+    <button class="ibtn" data-unf="${esc(u.uid)}" aria-label="친구 삭제" style="width:36px;color:var(--mut)">✕</button></div>`}).join(''):'<p class="mut">아직 친구가 없어. 위에서 닉네임으로 찾아봐.</p>';
+  $('#reqCard').style.display=REQ_IN.length?'':'none';
+  $('#reqList').innerHTML=REQ_IN.map(r=>`<div class="fr"><div class="av">${esc((r.fromName||'?')[0])}</div><div class="nm"><strong>${esc(r.fromName||'')}</strong><span>친구 요청을 보냈어</span></div><button class="sbtn" style="background:var(--acc);color:#fff" data-acc="${esc(r.from)}">수락</button><button class="sbtn off" data-rej="${esc(r.id)}">거절</button></div>`).join('');
+  $('#cheerCard').style.display=CHEER_IN.length?'':'none';
+  $('#cheerTxt').textContent=CHEER_IN.length?`${CHEER_IN.join(', ')}님이 응원했어 · +${Math.min(50,CHEER_IN.length*5)} XP`:'';
+  const mk=monday(),me={uid:UID,nickname:S.P.name,level:xpInfo(TODAY).lv,weekXp:pubStats().weekXp,weekKey:mk,streak:streakInfo().run,me:true};
+  const all=[me,...FR].map(u=>({...u,wx:u.weekKey===mk?(u.weekXp||0):0})).sort((a,b)=>b.wx-a.wx);
+  $('#rankList').innerHTML=all.map((u,i)=>`<div class="rk${u.me?' me':''}"><span class="rn${i<3?' gold':''}">${i+1}</span><div class="rx"><strong>${esc(u.nickname||'')}${u.me?' (나)':''}</strong><span>${esc(titleOf(u.level||1))} · ${u.streak||0}일 연속</span></div><em>${u.wx.toLocaleString()} XP</em></div>`).join('');
+}
+async function searchNick(){
+  const q=$('#fq').value.trim().toLowerCase();if(!q)return;$('#fRes').innerHTML='<p class="mut">찾는 중…</p>';
+  try{const r=await fs.collection('nicknames').orderBy(firebase.firestore.FieldPath.documentId()).startAt(q).endAt(q+'').limit(10).get();
+    const out=[];r.forEach(x=>{const d=x.data();if(d.uid!==UID)out.push(d)});
+    $('#fRes').innerHTML=out.length?out.map(d=>{const isF=FR.some(f=>f.uid===d.uid),sent=REQ_OUT.has(d.uid),inc=REQ_IN.some(x=>x.from===d.uid);
+      return`<div class="fr"><div class="av">${esc((d.name||'?')[0])}</div><div class="nm"><strong>${esc(d.name)}</strong></div>${isF?'<button class="sbtn off" disabled>친구</button>':inc?`<button class="sbtn" style="background:var(--acc);color:#fff" data-acc="${esc(d.uid)}">수락</button>`:sent?'<button class="sbtn off" disabled>요청됨</button>':`<button class="sbtn" data-req="${esc(d.uid)}">추가</button>`}</div>`}).join(''):'<p class="mut">그 닉네임은 없어</p>';
+  }catch(e){$('#fRes').innerHTML='<p class="mut">검색에 실패했어</p>'}
+}
+$('#fqBtn').addEventListener('click',searchNick);$('#fq').addEventListener('keydown',e=>{if(e.key==='Enter')searchNick()});
+$('#fRefresh').addEventListener('click',loadFriends);
+document.addEventListener('click',async e=>{
+  const ft=e.target.closest('[data-ft]');if(ft){document.querySelectorAll('[data-ft]').forEach(b=>b.classList.toggle('on',b===ft));$('#fList').style.display=ft.dataset.ft==='list'?'':'none';$('#fRank').style.display=ft.dataset.ft==='rank'?'':'none';return}
+  const rq=e.target.closest('[data-req]');if(rq){const to=rq.dataset.req;rq.disabled=true;
+    try{await fs.collection('requests').doc(UID+'_'+to).set({from:UID,to,fromName:S.P.name,ts:Date.now()});REQ_OUT.add(to);rq.textContent='요청됨';rq.classList.add('off');toast('친구 요청을 보냈어')}catch(err){rq.disabled=false;toast('요청 실패')}return}
+  const ac=e.target.closest('[data-acc]');if(ac){const from=ac.dataset.acc;ac.disabled=true;
+    try{await fs.collection('friendships').doc(pairId(UID,from)).set({users:[UID,from].sort(),since:Date.now()});fs.collection('requests').doc(from+'_'+UID).delete().catch(()=>{});toast('친구가 됐어!');$('#fRes').innerHTML='';await loadFriends()}catch(err){ac.disabled=false;toast('수락 실패')}return}
+  const rj=e.target.closest('[data-rej]');if(rj){try{await fs.collection('requests').doc(rj.dataset.rej).delete()}catch(err){}REQ_IN=REQ_IN.filter(r=>r.id!==rj.dataset.rej);renderFriends();return}
+  const ch=e.target.closest('[data-cheer]');if(ch){const to=ch.dataset.cheer;ch.disabled=true;
+    try{await fs.collection('cheers').doc(`${UID}_${to}_${TODAY}`).set({from:UID,to,fromName:S.P.name,day:TODAY,ts:Date.now()});MYCHEER.add(to);renderFriends();toast('응원을 보냈어! 친구는 +5 XP')}catch(err){ch.disabled=false;toast('응원 실패')}return}
+  const uf=e.target.closest('[data-unf]');if(uf){if(uf.dataset.armed!=='1'){uf.dataset.armed='1';uf.textContent='삭제?';uf.style.width='auto';uf.style.padding='0 8px';setTimeout(()=>{if(uf.isConnected){uf.dataset.armed='';uf.textContent='✕';uf.style.width='36px';uf.style.padding='0'}},3000);return}
+    try{await fs.collection('friendships').doc(pairId(UID,uf.dataset.unf)).delete();FR=FR.filter(f=>f.uid!==uf.dataset.unf);renderFriends();toast('친구를 삭제했어')}catch(err){toast('삭제 실패')}return}
+});
+
 const renderAll=()=>{renderHome();renderLog();renderAlbum();renderMe()};
 
 /* ---------- 사진 보기 ---------- */
@@ -525,7 +636,7 @@ $('#vDel').addEventListener('click',async()=>{if(!delArmed){delArmed=true;$('#vD
 
 /* ---------- 이벤트 ---------- */
 let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)}
-function go(v){document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===v));window.scrollTo(0,0)}
+function go(v){document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===v));window.scrollTo(0,0);if(v==='friends')loadFriends()}
 const touch=()=>{S.sample=false;save();renderAll()};
 let upDate=null,upProfile=false;
 const pick=(date,asProfile)=>{upDate=date;upProfile=asProfile;$('#fileIn').value='';$('#fileIn').click()};
