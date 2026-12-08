@@ -43,6 +43,7 @@ button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 16px
 .stage{background:var(--card);color:var(--ink);margin:2px 12px 0;padding:16px 14px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;border-radius:46px 58px 50px 42px;box-shadow:0 12px 28px rgba(0,0,0,.12)}
 .yolk{background:var(--yolk);color:#121212;border-radius:50%;aspect-ratio:1;display:grid;place-content:center;justify-items:center;text-align:center;gap:2px;box-shadow:0 8px 18px rgba(242,148,0,.3),inset 0 -8px 0 rgba(180,90,0,.16);position:relative}
 .yolk::before{content:'';position:absolute;left:22%;top:16%;width:20%;height:11%;border-radius:50%;background:rgba(255,255,255,.55);transform:rotate(-25deg)}
+.pcol{display:grid;justify-items:center;gap:8px;min-width:0}.pcol .photo{width:100%}
 .cntl{font-size:13px;color:var(--mut)}.cntl b{color:var(--ink)}
 .photo{position:relative;aspect-ratio:4/5;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;overflow:hidden;background:var(--bg);box-shadow:0 10px 22px rgba(0,0,0,.18);padding:0;min-height:0;color:var(--mut);width:100%;display:block}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -66,7 +67,7 @@ button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 16px
 
   <section class="view on" id="v-home">
     <div class="stage">
-      <button class="photo" id="photo" aria-label="프로필 사진"></button>
+      <div class="pcol"><span class="ttl" id="ptl">헬린이</span><button class="photo" id="photo" aria-label="프로필 사진"></button></div>
       <div class="side">
         <div class="yolk"><span class="ttl" id="ttl">헬린이</span><span class="big lv" id="lv">Lv.1</span><small id="xpTxt"></small></div>
         <div class="xp"><i id="xpBar"></i></div>
@@ -538,8 +539,8 @@ function renderHome(){
   renderTitles(lv);
   $('#cnt').textContent=PH.length+'장';
   const pp=profilePhoto();
-  $('#photo').innerHTML=pp?`<img src="${pp.data}" alt="내 프로필 사진" style="${cropStyle(pp.id)}"><span class="ttlp">${esc(titleOf(xpInfo(TODAY).lv))}</span><span class="badge">${md(pp.date)}${pp.date===TODAY?' · 오늘':''}</span>`:`<span class="empty"><b>+</b>프로필 사진 올리기<br><span style="font-size:13px;opacity:.85">오운완이나 원하는 사진</span></span>`;
-  $('#ttl').style.display=pp?'none':'';
+  $('#photo').innerHTML=pp?`<img src="${pp.data}" alt="내 프로필 사진" style="${cropStyle(pp.id)}"><span class="badge">${md(pp.date)}${pp.date===TODAY?' · 오늘':''}</span>`:`<span class="empty"><b>+</b>프로필 사진 올리기<br><span style="font-size:13px;opacity:.85">오운완이나 원하는 사진</span></span>`;
+  $('#ttl').style.display='none';$('#ptl').textContent=titleOf(xpInfo(TODAY).lv);
   const sl=(S.logs[addD(TODAY,-1)]||{}).sleep,shotToday=PH.some(p=>p.date===TODAY);
   let msg;
   if(L.cheat)msg='오늘은 치팅데이! 5일 동안 잘 버텼으니 맘 편히 먹어.';
