@@ -160,6 +160,9 @@ button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 16px
   .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
   .grid button{aspect-ratio:3/4;padding:0;min-height:0;border-radius:8px;overflow:hidden;position:relative;background:var(--bg)}
   .grid img{width:100%;height:100%;object-fit:cover;display:block}
+  .grid button.picked img{opacity:.55}.grid .ck{position:absolute;right:6px;top:6px;left:auto;bottom:auto;width:26px;height:26px;padding:0;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.3);display:grid;place-items:center;font-size:15px;font-weight:700}
+  .grid button.picked .ck{background:var(--acc);border-color:var(--acc)}
+  .selbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(72px + env(safe-area-inset-bottom));width:min(440px,94vw);background:var(--ink);color:var(--bg);border-radius:16px;padding:10px 12px;display:none;align-items:center;gap:8px;z-index:6;box-shadow:0 8px 24px rgba(0,0,0,.25)}.selbar.on{display:flex}
   .grid span{position:absolute;left:4px;bottom:4px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:1px 7px;border-radius:10px;font-weight:500}
   .grid .star{left:auto;right:4px;top:4px;bottom:auto;background:var(--acc)}
   .mon{font-weight:700;font-size:14px;color:var(--acc2);margin:14px 0 6px}
@@ -211,7 +214,7 @@ button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 16px
   </section>
 
   <style>
-  .seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:12px}
+  .seg2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:12px}
   .seg2 button{min-height:40px;background:transparent;color:var(--mut)}.seg2 button.on{background:var(--ink);color:var(--bg)}
   .fr{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.fr:first-child{border-top:0}
   .av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:18px;color:#333;background:#ffd6c9;background-size:cover;background-position:center}
@@ -227,7 +230,7 @@ button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 16px
   </style>
   <section class="view" id="v-friends">
     <div class="sec">
-      <div class="seg2"><button class="on" data-ft="list">친구</button><button data-ft="rank">이번 주 랭킹</button></div>
+      <div class="seg2"><button class="on" data-ft="list">친구</button><button data-ft="chat" style="position:relative">대화<span class="dot" id="chatDot" style="display:none"></span></button><button data-ft="rank">이번 주 랭킹</button></div>
       <div id="fList">
         <div class="card"><h2>친구 찾기</h2>
           <div class="row" style="flex-wrap:nowrap"><input id="fq" placeholder="닉네임 검색" autocomplete="off"><button class="btn2" id="fqBtn" style="flex:none;white-space:nowrap">검색</button></div>
@@ -237,6 +240,7 @@ button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 16px
         <div class="card" id="cheerCard" style="display:none"><h2>오늘 받은 응원</h2><p class="mut" id="cheerTxt" style="margin:0"></p></div>
         <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:6px"><h2 style="margin:0" id="fTitle">친구</h2><button class="sbtn off" id="fRefresh">새로고침</button></div><div id="friendList"></div></div>
       </div>
+      <div id="fChat" style="display:none"><div class="card"><h2>대화</h2><div id="chatList"></div></div></div>
       <div id="fRank" style="display:none"><div class="card"><h2>이번 주 랭킹</h2><p class="mut" style="margin:-4px 0 6px">월요일에 초기화 · 이번 주 XP 기준</p><div id="rankList"></div></div></div>
     </div>
   </section>
@@ -244,7 +248,7 @@ button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 16px
   <section class="view" id="v-album">
     <div class="sec">
       <div class="card"><h2>오운완 앨범</h2>
-        <button class="addbig" id="albumAdd">사진 올리기 (여러 장 가능)</button>
+        <div class="row" style="flex-wrap:nowrap"><button class="addbig" id="albumAdd" style="flex:1">사진 올리기 (여러 장 가능)</button><button class="btn2" id="selBtn" style="flex:none">선택</button></div>
         <p class="mut" style="margin:8px 0 0">사진을 누르면 크게 보기, 날짜·메모 수정, 프로필로 정하기를 할 수 있어.</p>
         <div id="album"></div>
       </div>
@@ -312,7 +316,7 @@ button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 16px
   .ntf{position:fixed;left:50%;top:10px;transform:translate(-50%,calc(-100% - 30px));z-index:35;background:var(--ink);color:var(--bg);border-radius:16px;padding:12px 16px;width:min(420px,92vw);box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .3s;display:flex;gap:10px;align-items:center;cursor:pointer}
   .ntf.on{transform:translate(-50%,0)}.ntf b{display:block;font-size:14px}.ntf span{font-size:14px;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
   </style>
-  <div class="cfm" id="confirm" role="dialog" aria-modal="true" aria-label="친구 삭제 확인"><div class="in"><h2 style="font-size:20px;margin:0">친구 삭제</h2><p style="margin:0" id="cfTxt"></p>
+  <div class="cfm" id="confirm" role="dialog" aria-modal="true" aria-label="삭제 확인"><div class="in"><h2 style="font-size:20px;margin:0" id="cfTitle">친구 삭제</h2><p style="margin:0" id="cfTxt"></p>
     <div class="bt"><button class="danger" id="cfNo" style="width:auto">취소</button><button id="cfYes" style="background:#d43c1b;color:#fff">삭제</button></div></div></div>
   <div class="ntf" id="ntf" role="status"><div style="min-width:0;flex:1"><b id="ntfT"></b><span id="ntfB"></span></div></div>
   <div class="chat" id="chat" role="dialog" aria-modal="true" aria-label="채팅">
@@ -343,6 +347,7 @@ button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 16px
     <div class="panel"><label class="field" style="margin:0"><span class="lb">닉네임 (2~10자)</span><input id="nickIn" maxlength="10" autocomplete="off"></label>
     <p class="err" id="nickErr"></p><button class="gbtn" id="nickOk" style="background:var(--acc)">이 닉네임으로 할게</button><button class="danger" id="nickCancel" style="display:none">취소</button></div></div>
   <div class="gate" id="loading" style="justify-content:center;align-items:center;font-size:18px;font-weight:700">기록 불러오는 중…</div>
+  <div class="selbar" id="selBar" role="region" aria-label="사진 선택"><strong id="selN" style="flex:1">0장 선택</strong><button id="selAll" style="background:transparent;color:var(--bg);border:1px solid rgba(127,127,127,.6)">전체</button><button id="selCancel" style="background:transparent;color:var(--bg);border:1px solid rgba(127,127,127,.6)">취소</button><button id="selDel" style="background:#d43c1b;color:#fff">삭제</button></div>
   <div class="toast" id="toast" role="status"></div>
   <input type="file" accept="image/*" id="fileIn" multiple hidden>
 </div>
@@ -533,12 +538,13 @@ function renderLog(){
   $('#cheatCard').innerHTML=L.cheat?`<h2>치팅데이 사용 중</h2><p class="mut">이 날은 연속 기록이 끊기지 않아.</p><button class="danger" id="cheatOff">치팅데이 취소 (치팅권 돌려받기)</button>`:`<h2>치팅데이</h2><p class="mut">5일 연속 운동을 기록하면 1장. 쓴 날은 운동을 쉬어도 연속 기록이 이어져. 보유 ${tickets}장</p><button class="cheat" id="cheatOn" style="width:100%;${tickets>0?'':'opacity:.45'}" ${tickets>0?'':'disabled'}>이 날 치팅데이 쓰기</button>`;
 }
 let cmpA=null,cmpB=null;
-function renderAlbum(){
+let selMode=false;const SEL=new Set();
+function renderAlbum(){updSel();
   const list=sorted().reverse();
   if(!list.length){$('#album').innerHTML='<div class="emptyA">아직 사진이 없어.<br>첫 사진이 "처음" 사진이 돼.</div>';$('#cmpCard').style.display='none';return}
   let html='',cur='';
   for(const p of list){const mon=p.date.slice(0,7);if(mon!==cur){if(cur)html+='</div>';const[y,m]=mon.split('-');html+=`<div class="mon">${y}년 ${+m}월</div><div class="grid">`;cur=mon}
-    html+=`<button data-view="${p.id}" aria-label="${p.date} 사진"><img src="${p.data}" alt="" loading="lazy"><span>${md(p.date)}</span>${S.P.profile===p.id?'<span class="star">프로필</span>':''}</button>`}
+    html+=`<button data-view="${p.id}" class="${selMode&&SEL.has(p.id)?'picked':''}" aria-label="${p.date} 사진" ${selMode?`aria-pressed="${SEL.has(p.id)}"`:''}><img src="${p.data}" alt="" loading="lazy"><span>${md(p.date)}</span>${S.P.profile===p.id&&!selMode?'<span class="star">프로필</span>':''}${selMode?`<span class="ck">${SEL.has(p.id)?'✓':''}</span>`:''}</button>`}
   $('#album').innerHTML=html+'</div>';
   const asc=sorted();$('#cmpCard').style.display=asc.length>=2?'':'none';
   if(asc.length>=2){
@@ -643,7 +649,7 @@ async function searchNick(){
 $('#fqBtn').addEventListener('click',searchNick);$('#fq').addEventListener('keydown',e=>{if(e.key==='Enter')searchNick()});
 $('#fRefresh').addEventListener('click',loadFriends);
 document.addEventListener('click',async e=>{
-  const ft=e.target.closest('[data-ft]');if(ft){document.querySelectorAll('[data-ft]').forEach(b=>b.classList.toggle('on',b===ft));$('#fList').style.display=ft.dataset.ft==='list'?'':'none';$('#fRank').style.display=ft.dataset.ft==='rank'?'':'none';return}
+  const ft=e.target.closest('[data-ft]');if(ft){document.querySelectorAll('[data-ft]').forEach(b=>b.classList.toggle('on',b===ft));$('#fList').style.display=ft.dataset.ft==='list'?'':'none';$('#fChat').style.display=ft.dataset.ft==='chat'?'':'none';$('#fRank').style.display=ft.dataset.ft==='rank'?'':'none';if(ft.dataset.ft==='chat')renderChatList();return}
   const rq=e.target.closest('[data-req]');if(rq){const to=rq.dataset.req;rq.disabled=true;
     try{await fs.collection('requests').doc(UID+'_'+to).set({from:UID,to,fromName:S.P.name,ts:Date.now()});REQ_OUT.add(to);rq.textContent='요청됨';rq.classList.add('off');toast('친구 요청을 보냈어')}catch(err){rq.disabled=false;toast('요청 실패')}return}
   const ac=e.target.closest('[data-acc]');if(ac){const from=ac.dataset.acc;ac.disabled=true;
@@ -651,7 +657,8 @@ document.addEventListener('click',async e=>{
   const rj=e.target.closest('[data-rej]');if(rj){try{await fs.collection('requests').doc(rj.dataset.rej).delete()}catch(err){}REQ_IN=REQ_IN.filter(r=>r.id!==rj.dataset.rej);renderFriends();return}
   const ch=e.target.closest('[data-cheer]');if(ch){const to=ch.dataset.cheer;ch.disabled=true;
     try{await fs.collection('cheers').doc(`${UID}_${to}_${TODAY}`).set({from:UID,to,fromName:S.P.name,day:TODAY,ts:Date.now()});MYCHEER.add(to);renderFriends();toast('응원을 보냈어! 친구는 +5 XP')}catch(err){ch.disabled=false;toast('응원 실패')}return}
-  const uf=e.target.closest('[data-unf]');if(uf){const f=FR.find(x=>x.uid===uf.dataset.unf);delTarget=uf.dataset.unf;$('#cfTxt').textContent=`'${f?f.nickname:''}'님을 친구에서 삭제할까? 대화와 응원 기록도 볼 수 없게 돼.`;$('#confirm').classList.add('on');$('#cfNo').focus();return}
+  const uf=e.target.closest('[data-unf]');if(uf){const id=uf.dataset.unf,f=FR.find(x=>x.uid===id);
+    ask('친구 삭제',`'${f?f.nickname:''}'님을 친구에서 삭제할까? 대화와 응원 기록도 볼 수 없게 돼.`,async()=>{try{await fs.collection('friendships').doc(pairId(UID,id)).delete();FR=FR.filter(x=>x.uid!==id);renderFriends();toast('친구를 삭제했어')}catch(err){toast('삭제 실패')}});return}
 });
 
 
@@ -672,6 +679,7 @@ function openChat(uid){
     ()=>{$('#chatMs').innerHTML='<p class="mut" style="text-align:center">대화를 못 불러왔어. 보안 규칙을 새로 넣었는지 확인해줘</p>'});
 }
 function renderChat(ms){
+  const cl=chatWith&&CHATS[chatWith.uid]?(CHATS[chatWith.uid]['clear_'+UID]||0):0;ms=ms.filter(m=>m.t>cl);
   let html='',lastDay='';
   if(!ms.length)html='<p class="mut" style="text-align:center">첫 메시지를 보내봐!</p>';
   for(const m of ms){const dk=fmt(new Date(m.t));if(dk!==lastDay){html+=`<div class="day">${dk===TODAY?'오늘':md(dk)}</div>`;lastDay=dk}
@@ -684,7 +692,8 @@ async function sendMsg(text,type){
   text=(text||'').trim();if(!text||!chatWith)return;if(text.length>500)text=text.slice(0,500);
   const pid=pairId(UID,chatWith.uid),ref=fs.collection('chats').doc(pid);
   try{await ref.collection('messages').add({from:UID,text,type:type||'text',ts:firebase.firestore.FieldValue.serverTimestamp()});
-    ref.set({users:[UID,chatWith.uid].sort(),lastText:text.slice(0,60),lastFrom:UID,lastTs:Date.now()},{merge:true}).catch(()=>{});
+    const meta={users:[UID,chatWith.uid].sort(),lastText:text.slice(0,60),lastFrom:UID,lastTs:Date.now()};CHATS[chatWith.uid]={...(CHATS[chatWith.uid]||{}),...meta};
+    ref.set(meta,{merge:true}).catch(()=>{});
   }catch(e){toast('전송 실패. 친구 사이인지, 보안 규칙을 확인해줘')}
 }
 function closeChat(){$('#chat').classList.remove('on');$('#chat').style.height='';$('#chat').style.top='';if(chatUnsub){chatUnsub();chatUnsub=null}if(chatWith)setRead(chatWith.uid,Date.now());chatWith=null;renderFriends()}
@@ -700,11 +709,12 @@ document.addEventListener('click',e=>{
 
 
 /* ---------- 친구 삭제 확인 ---------- */
-let delTarget=null;
-$('#cfNo').addEventListener('click',()=>{$('#confirm').classList.remove('on');delTarget=null});
-$('#confirm').addEventListener('click',e=>{if(e.target.id==='confirm'){$('#confirm').classList.remove('on');delTarget=null}});
-$('#cfYes').addEventListener('click',async()=>{const id=delTarget;$('#confirm').classList.remove('on');if(!id)return;
-  try{await fs.collection('friendships').doc(pairId(UID,id)).delete();FR=FR.filter(f=>f.uid!==id);renderFriends();toast('친구를 삭제했어')}catch(err){toast('삭제 실패')}delTarget=null});
+let askFn=null;
+function ask(title,text,fn){askFn=fn;$('#cfTitle').textContent=title;$('#cfTxt').textContent=text;$('#confirm').classList.add('on');$('#cfNo').focus()}
+const closeAsk=()=>{$('#confirm').classList.remove('on');askFn=null};
+$('#cfNo').addEventListener('click',closeAsk);
+$('#confirm').addEventListener('click',e=>{if(e.target.id==='confirm')closeAsk()});
+$('#cfYes').addEventListener('click',()=>{const fn=askFn;closeAsk();if(fn)fn()});
 
 /* ---------- 키보드가 올라와도 채팅창 머리 고정 ---------- */
 function fitChat(){const c=$('#chat'),v=window.visualViewport;if(!v){c.style.height='';c.style.top='';return}
@@ -713,7 +723,7 @@ if(window.visualViewport){visualViewport.addEventListener('resize',()=>{if(chatW
 
 /* ---------- 앱 안 알림 (응원·메시지) ---------- */
 let ntfT;function notify(t,b,onTap){$('#ntfT').textContent=t;$('#ntfB').textContent=b;const n=$('#ntf');n.onclick=()=>{n.classList.remove('on');if(onTap)onTap()};n.classList.add('on');clearTimeout(ntfT);ntfT=setTimeout(()=>n.classList.remove('on'),4000)}
-function updDot(){const any=REQ_IN.length>0||FR.some(f=>unread(f.uid));$('#navDot').style.display=any?'':'none'}
+function updDot(){const u=FR.some(f=>unread(f.uid)),any=REQ_IN.length>0||u;$('#navDot').style.display=any?'':'none';$('#chatDot').style.display=u?'':'none'}
 let liveOn=false;
 function startLive(){
   if(liveOn||!UID)return;liveOn=true;let first1=true,first2=true;
@@ -723,8 +733,36 @@ function startLive(){
   fs.collection('chats').where('users','array-contains',UID).onSnapshot(sn=>{
     sn.docChanges().forEach(ch=>{const d=ch.doc.data(),other=(d.users||[]).find(u=>u!==UID);if(!other)return;CHATS[other]=d;
       if(!first2&&d.lastFrom&&d.lastFrom!==UID&&(!chatWith||chatWith.uid!==other)){const f=FR.find(x=>x.uid===other);notify(f?f.nickname:'새 메시지',d.lastText||'',()=>{go('friends');openChat(other)})}});
-    first2=false;renderFriends();updDot()},()=>{});
+    first2=false;renderFriends();renderChatList();updDot()},()=>{});
 }
+
+
+/* ---------- 대화 목록 ---------- */
+const visibleChat=id=>{const c=CHATS[id];return!!(c&&c.lastTs&&c.lastTs>(c['clear_'+UID]||0))};
+function whenTxt(t){const d=new Date(t),k=fmt(d);return k===TODAY?hhmm(t):k===addD(TODAY,-1)?'어제':md(k)}
+function renderChatList(){
+  const rows=FR.filter(f=>visibleChat(f.uid)).sort((a,b)=>CHATS[b.uid].lastTs-CHATS[a.uid].lastTs);
+  $('#chatList').innerHTML=rows.length?rows.map(f=>{const c=CHATS[f.uid],un=unread(f.uid);
+    return`<div class="fr"><button data-chat="${esc(f.uid)}" style="flex:1;min-width:0;display:flex;gap:12px;align-items:center;background:none;padding:0;text-align:left;font-weight:400">${avHtml(f)}<div class="nm"><strong>${esc(f.nickname||'')}</strong><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap${un?';color:var(--ink);font-weight:700':''}">${c.lastFrom===UID?'나: ':''}${esc(c.lastText||'')}</span></div>
+    <span style="display:grid;justify-items:end;gap:4px;flex:none;font-size:12px;color:var(--mut)">${whenTxt(c.lastTs)}${un?'<span style="width:10px;height:10px;border-radius:50%;background:#ff3b30;display:block"></span>':''}</span></button>
+    <button class="ibtn" data-clr="${esc(f.uid)}" aria-label="대화 지우기" style="color:var(--mut)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></div>`}).join('')
+    :'<p class="mut">아직 대화가 없어. 친구 목록에서 말풍선 버튼을 눌러 대화를 시작해봐.</p>';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-clr]');if(!b)return;const id=b.dataset.clr,f=FR.find(x=>x.uid===id);
+  ask('대화 지우기',`'${f?f.nickname:''}'님과의 대화를 지울까? 내 화면에서만 지워지고, 상대방 화면에는 그대로 남아.`,async()=>{
+    const t=Date.now();try{await fs.collection('chats').doc(pairId(UID,id)).set({['clear_'+UID]:t},{merge:true});CHATS[id]={...(CHATS[id]||{}),['clear_'+UID]:t};setRead(id,t);renderChatList();updDot();toast('대화를 지웠어')}catch(err){toast('지우기 실패')}})});
+
+
+/* ---------- 앨범 선택 삭제 ---------- */
+function updSel(){$('#selBtn').textContent=selMode?'선택 끝':'선택';$('#selBar').classList.toggle('on',selMode&&$('#v-album').classList.contains('on'));$('#selN').textContent=`${SEL.size}장 선택`;$('#selDel').disabled=!SEL.size;$('#selDel').style.opacity=SEL.size?1:.5}
+const endSel=()=>{selMode=false;SEL.clear();renderAlbum()};
+$('#selBtn').addEventListener('click',()=>{if(!PH.length)return toast('지울 사진이 없어');selMode?endSel():(selMode=true,renderAlbum())});
+$('#selCancel').addEventListener('click',endSel);
+$('#selAll').addEventListener('click',()=>{if(SEL.size===PH.length)SEL.clear();else PH.forEach(p=>SEL.add(p.id));renderAlbum()});
+$('#selDel').addEventListener('click',()=>{const n=SEL.size;if(!n)return;
+  ask('사진 삭제',`선택한 사진 ${n}장을 지울까? 지운 사진은 되돌릴 수 없어.`,async()=>{
+    const ids=[...SEL];const ok=await tx(st=>ids.forEach(id=>st.delete(id)));
+    if(!ok)return;PH=PH.filter(p=>!SEL.has(p.id));if(SEL.has(S.P.profile)){S.P.profile=null;save()}endSel();renderAll();toast(`사진 ${n}장을 지웠어`)})});
 
 const renderAll=()=>{renderHome();renderLog();renderAlbum();renderMe()};
 
@@ -745,7 +783,7 @@ $('#vDel').addEventListener('click',async()=>{if(!delArmed){delArmed=true;$('#vD
 
 /* ---------- 이벤트 ---------- */
 let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)}
-function go(v){document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===v));window.scrollTo(0,0);if(v==='friends')loadFriends()}
+function go(v){document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===v));window.scrollTo(0,0);if(v==='friends')loadFriends();if(v!=='album'&&selMode)endSel();else updSel()}
 const touch=()=>{S.sample=false;save();renderAll()};
 let upDate=null,upProfile=false;
 const pick=(date,asProfile)=>{upDate=date;upProfile=asProfile;$('#fileIn').value='';$('#fileIn').click()};
@@ -787,7 +825,7 @@ $('#foodAdd').addEventListener('click',()=>{
 $('#sleep').addEventListener('change',e=>{const v=e.target.value;day(curDate).sleep=v===''?null:clamp(+v,0,16);touch()});
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
-  const v=e.target.closest('[data-view]');if(v){openV(v.dataset.view);return}
+  const v=e.target.closest('[data-view]');if(v){if(selMode&&v.closest('#album')){const id=v.dataset.view;SEL.has(id)?SEL.delete(id):SEL.add(id);renderAlbum();return}openV(v.dataset.view);return}
   const d=e.target.closest('[data-del]');if(d){const t=d.dataset.del,L=day(curDate);(t[0]==='w'?L.workouts:t[0]==='c'?L.cardio:L.meals).splice(+t.slice(1),1);touch();return}
   if(e.target.id==='cheatOn'){day(curDate).cheat=true;touch();toast('치팅데이 사용! 오늘은 맘껏 즐겨')}
   if(e.target.id==='cheatOff'){day(curDate).cheat=false;touch()}
