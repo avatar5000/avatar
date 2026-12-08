@@ -444,8 +444,8 @@ function makeThumb(){const p=PH.find(q=>q.id===S.P.profile);if(!p){thumbFor=null
   const key=p.id+JSON.stringify(S.P.crop||{});if(thumbFor===key)return;thumbFor=key;const im=new Image();im.onload=()=>{const W=96,H=120,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
   const cr=S.P.crop&&S.P.crop.id===p.id?S.P.crop:{x:0,y:0,z:1},s0=Math.max(W/im.width,H/im.height),dw=im.width*s0,dh=im.height*s0;
   g.translate(W/2+cr.x*W/100,H/2+cr.y*H/100);g.scale(cr.z,cr.z);g.drawImage(im,-dw/2,-dh/2,dw,dh);thumbData=c.toDataURL('image/jpeg',.72);
-  const BW=480,BH=600,b=document.createElement('canvas');b.width=BW;b.height=BH;const bg=b.getContext('2d'),s1=Math.max(BW/im.width,BH/im.height),bw=im.width*s1,bh=im.height*s1;
-  bg.translate(BW/2+cr.x*BW/100,BH/2+cr.y*BH/100);bg.scale(cr.z,cr.z);bg.drawImage(im,-bw/2,-bh/2,bw,bh);bigData=b.toDataURL('image/jpeg',.8);
+  const BW=900,BH=1125,b=document.createElement('canvas');b.width=BW;b.height=BH;const bg=b.getContext('2d');bg.imageSmoothingQuality='high';const s1=Math.max(BW/im.width,BH/im.height),bw=im.width*s1,bh=im.height*s1;
+  bg.translate(BW/2+cr.x*BW/100,BH/2+cr.y*BH/100);bg.scale(cr.z,cr.z);bg.drawImage(im,-bw/2,-bh/2,bw,bh);bigData=b.toDataURL('image/jpeg',.85);if(bigData.length>700000)bigData=b.toDataURL('image/jpeg',.7);
   if(UID)uref().set({thumb:thumbData,photoBig:bigData},{merge:true}).catch(()=>{})};im.src=p.data}
 function pubStats(){
   let wx=0;const mk=monday();try{for(const d of Object.keys(S.logs))if(d>=mk&&d<=TODAY)wx+=xpDay(d,S.logs[d])}catch(e){}
@@ -836,7 +836,8 @@ $('#cSave').addEventListener('click',()=>{if(!cr)return;S.P.profile=cr.id;S.P.cr
 
 
 /* ---------- 친구 프로필 크게 보기 ---------- */
-function openPV(uid){const u=FR.find(x=>x.uid===uid);if(!u)return;const ph=$('#pvPh');
+function openPV(uid,fresh){const u=FR.find(x=>x.uid===uid);if(!u)return;const ph=$('#pvPh');
+  if(!fresh)fs.collection('users').doc(uid).get().then(d=>{if(d.exists){Object.assign(u,d.data());if($('#pv').classList.contains('on'))openPV(uid,true)}}).catch(()=>{});
   if(u.photoBig||u.thumb){ph.className='ph';ph.style.backgroundImage=`url("${String(u.photoBig||u.thumb).replace(/"/g,'')}")`;ph.textContent=''}else{ph.className='ph none';ph.style.backgroundImage='';ph.textContent=(u.nickname||'?')[0]}
   $('#pvName').textContent=u.nickname||'';$('#pvTitle').textContent=titleOf(u.level||1);$('#pvLv').textContent=`Lv.${u.level||1} · ${u.streak||0}일 연속`;$('#pvToday').textContent=subOf(u);
   $('#pv').classList.add('on');$('#pvX').focus()}
