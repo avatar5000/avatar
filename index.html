@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
 <title>아바타</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0f0f10">
+<meta name="theme-color" content="#0b0b0c">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="아바타">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 옆에서 응원해 주는 트레이너, 짧고 힘 있게
    IDEA: 헬스장 체크인 카드 + 내 오운완 사진첩
@@ -376,18 +376,75 @@ button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 16px
   .gate .gbtn{height:54px;border-radius:27px;background:var(--yolk);color:#121212;font-size:16px}
   .gate .err{color:#d43c1b;font-size:14px;min-height:20px;margin:0}
   </style>
-  <div class="gate" id="gate"><div class="hero"><div class="egg" aria-hidden="true"></div><h1>아바타</h1><p style="margin:0;font-size:16px;opacity:.92">기록하고, 사진 남기고, 친구랑 같이 버티자.</p></div>
+  <div class="gate" id="gate"><div class="hero"><div class="logo" aria-hidden="true"><svg viewBox="0 0 100 100" width="84" height="84"><defs><linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e1aa"/><stop offset=".55" stop-color="#d8b56a"/><stop offset="1" stop-color="#9c7834"/></linearGradient></defs><path fill="url(#ag)" stroke="url(#ag)" stroke-width="2" stroke-linejoin="round" d="M30 28L46 20L53 27L46 34L42 32L42 57C44 52 48 50 51 51C55 52 58 55 60 58C62 52 66 49 71 49C76 49 79 51 79 55L79 72C79 76 70 78 59 78C48 78 38 77 31 73C25 70 21 66 21 62Z"/></svg></div><h1>AVATAR</h1><p style="margin:0;font-size:14px;color:#a7a298;letter-spacing:.04em">기록하고, 남기고, 함께 버티자</p></div>
     <div class="panel"><button class="gbtn" id="gLogin">Google로 시작하기</button><p class="err" id="gErr"></p></div></div>
   <div class="gate" id="nickGate"><div class="hero"><h1 id="nickTitle">닉네임 정하기</h1><p style="margin:0;font-size:16px;opacity:.92">친구들한테 보이는 이름이야. 나중에 바꿀 수 있어.</p></div>
     <div class="panel"><label class="field" style="margin:0"><span class="lb">닉네임 (2~10자)</span><input id="nickIn" maxlength="10" autocomplete="off"></label>
     <p class="err" id="nickErr"></p><button class="gbtn" id="nickOk">이 닉네임으로 할게</button><button class="danger" id="nickCancel" style="display:none">취소</button></div></div>
-  <div class="gate" id="loading" style="justify-content:center;align-items:center;font-size:18px;font-weight:700;gap:4px"><div class="egg" aria-hidden="true" style="width:88px;height:114px"></div>기록 불러오는 중…</div>
+  <div class="gate" id="loading" style="justify-content:center;align-items:center;font-size:18px;font-weight:700;gap:4px"><div class="logo sm" aria-hidden="true"><svg viewBox="0 0 100 100" width="56" height="56"><path fill="#d8b56a" stroke="#d8b56a" stroke-width="2" stroke-linejoin="round" d="M30 28L46 20L53 27L46 34L42 32L42 57C44 52 48 50 51 51C55 52 58 55 60 58C62 52 66 49 71 49C76 49 79 51 79 55L79 72C79 76 70 78 59 78C48 78 38 77 31 73C25 70 21 66 21 62Z"/></svg></div>기록 불러오는 중…</div>
   <div class="selbar" id="selBar" role="region" aria-label="사진 선택"><strong id="selN" style="flex:1">0장 선택</strong><button id="selAll" style="background:transparent;color:var(--bg);border:1px solid rgba(127,127,127,.6)">전체</button><button id="selCancel" style="background:transparent;color:var(--bg);border:1px solid rgba(127,127,127,.6)">취소</button><button id="selDel" style="background:#d43c1b;color:#fff">삭제</button></div>
   <div class="toast" id="toast" role="status"></div>
   <input type="file" accept="image/*" id="fileIn" multiple hidden>
 </div>
 <datalist id="exOpts"></datalist><datalist id="caOpts"></datalist><datalist id="foodOpts"></datalist>
 
+<style id="noir">
+:root{--bg:#0b0b0c;--card:#141416;--ink:#f4f1ea;--mut:#8e8a82;--line:#26262a;--acc:#d8b56a;--onacc:#0b0b0c;--acct:#d8b56a;--acc2:#d8b56a;--yolk:linear-gradient(160deg,#f1d79c,#b48b42);--num:Inter,"Noto Sans KR",sans-serif}
+body{letter-spacing:-.01em}
+h1,h2,.big{font-weight:700;letter-spacing:-.02em}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:22px;padding:16px 18px}
+.card h2{font-size:15px;font-weight:500;margin-bottom:12px}
+.sec{padding:10px 16px 0}
+.top{padding:18px 22px 6px;background:transparent}.top h1{font-size:24px}
+#titleBtn{display:none}
+.tbtn{background:var(--card);border:1px solid rgba(255,255,255,.1);color:var(--ink)}
+.stage{background:transparent;box-shadow:none;margin:0;padding:14px 22px 10px;grid-template-columns:136px minmax(0,1fr);gap:20px;border-radius:0}
+#ptl,#ttl,.chip{display:none!important}
+.pcol{padding:5px}
+.photo{aspect-ratio:1;border-radius:50%;background:#18181b;box-shadow:0 0 0 2px #0b0b0c,0 0 0 4px #d8b56a}
+.photo .empty{border:0;border-radius:50%;font-size:12px;font-weight:500;color:var(--mut)}
+.photo .empty b{color:var(--acc);font-size:26px;font-weight:300}
+.yolk{background:none;box-shadow:none;border-radius:0;aspect-ratio:auto;place-content:start;justify-items:start;text-align:left;color:var(--ink);gap:0}
+.yolk::before{content:'근육 레벨';position:static;display:block;width:auto;height:auto;background:none;transform:none;border-radius:0;font-size:12px;color:var(--mut);font-weight:400}
+.side .lv{font-family:var(--num);font-size:60px;font-weight:200;letter-spacing:-.04em;line-height:1.05}
+.lvp{font-size:15px;font-weight:500;color:var(--acc);letter-spacing:0;margin-right:4px}
+.side small{font-family:var(--num);font-size:12px;font-weight:400;color:var(--mut)}
+.xp{height:3px;border-radius:2px;background:rgba(255,255,255,.1)}.xp i{background:linear-gradient(90deg,#a8823c,#f1d79c);border-radius:2px}
+.cntl{font-size:12px}
+.pill{background:#f4f1ea;color:#0b0b0c;border-radius:23px;min-height:46px}
+.dots{gap:4px}.dots svg{display:block}
+.ticket{font-family:var(--num);font-weight:300;color:var(--acc)}
+.today div{background:transparent;border:1px solid rgba(255,255,255,.06)}.today strong{font-family:var(--num);font-weight:300;font-size:22px}
+.bar b{height:3px}.bar b span{background:linear-gradient(90deg,#a8823c,#f1d79c)}
+.week i,.week i.e,.week i.x,.week i.td{background:none;border:0;aspect-ratio:auto;border-radius:0;margin-top:6px;display:grid;place-items:center;height:32px}
+.week i.c{background:none;border:1px solid rgba(216,181,106,.5);border-radius:10px;font-size:11px;color:var(--acc);height:32px;line-height:1}
+nav.tabs{background:rgba(24,24,27,.92);border:1px solid rgba(255,255,255,.08);border-radius:32px;box-shadow:0 20px 40px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:4px}
+nav.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:500;min-height:56px;color:var(--mut)}
+nav.tabs button svg{width:20px;height:20px}
+nav.tabs button.on{color:var(--acc);font-weight:500}nav.tabs button.on::before{content:none}
+nav.tabs button.on::after{content:'';position:absolute;bottom:4px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--acc)}
+.av{background:#222226;color:#c9c4b9;font-weight:500;font-size:16px}.av.done{box-shadow:0 0 0 2px #0b0b0c,0 0 0 4px #d8b56a}
+.seg2{display:flex;gap:22px;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.07);border-radius:0;padding:0 4px;margin-bottom:14px}
+.seg2 button{flex:none;background:none;padding:0;border-radius:0;min-height:44px;color:var(--mut);font-weight:400;font-size:15px}
+.seg2 button.on{background:none;color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--acc)}
+.rk{background:transparent;border:1px solid rgba(255,255,255,.06)}.rk .rn{font-family:var(--num);font-weight:300}
+.rk.me{background:linear-gradient(135deg,rgba(216,181,106,.18),rgba(216,181,106,.05));border:1px solid rgba(216,181,106,.3);color:var(--ink)}.rk.me .rn{color:var(--acc)!important}
+.rk em{font-family:var(--num);font-weight:300}
+.bub.me{background:#d8b56a;color:#0b0b0c}
+.gate{background:#0b0b0c}
+.gate .hero{padding:0 28px 40px}
+.gate .hero h1{font-family:Inter,sans-serif;font-weight:300;letter-spacing:.32em;text-indent:.32em;font-size:34px;margin-top:22px}
+.logo{width:132px;height:132px;border-radius:34px;background:#141416;border:1px solid rgba(216,181,106,.3);display:grid;place-items:center;box-shadow:0 24px 50px rgba(216,181,106,.18);animation:breathe 3.6s ease-in-out infinite}
+.logo.sm{width:88px;height:88px;border-radius:24px;margin-bottom:12px}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.gate .gbtn{background:#f4f1ea;color:#0b0b0c}
+.gate .panel{background:#141416;border-top:1px solid rgba(255,255,255,.07)}
+.cbox{aspect-ratio:1;border-radius:50%}
+.toast{background:#f4f1ea;color:#0b0b0c}
+.res .g{font-family:var(--num);font-weight:300;color:var(--acc)}
+.ibtn{background:transparent;border:1px solid rgba(255,255,255,.1)}.ibtn.on{background:#d8b56a;color:#0b0b0c;border-color:#d8b56a}
+.fr{border-color:rgba(255,255,255,.06)}
+</style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -534,7 +591,7 @@ let curDate=TODAY;
 function renderHome(){
   const P=S.P,g=growth(TODAY),gy=growth(addD(TODAY,-1)),{run,tickets}=streakInfo(),L=S.logs[TODAY]||{workouts:[],cardio:[],meals:[],sleep:null};
   $('#hello').textContent=P.name||'닉네임을 정해줘';
-  const XI=xpInfo(TODAY),lv=XI.lv,ttl=titleOf(lv);$('#lv').textContent='Lv.'+lv+(lv>=100?' MAX':'');$('#ttl').textContent=ttl;
+  const XI=xpInfo(TODAY),lv=XI.lv,ttl=titleOf(lv);$('#lv').innerHTML='<span class="lvp">Lv.</span>'+lv+(lv>=100?'<span class="lvp"> MAX</span>':'');$('#ttl').textContent=ttl;
   $('#xpBar').style.width=(lv>=100?100:XI.cur/XI.next*100).toFixed(1)+'%';$('#xpTxt').textContent=lv>=100?'최고 레벨 달성!':`${XI.cur} / ${XI.next} XP`;
   renderTitles(lv);
   $('#cnt').textContent=PH.length+'장';
@@ -550,12 +607,12 @@ function renderHome(){
   else if(run>=1)msg=`${run}일 연속 기록 중. 몸이 기억하기 시작했어.`;
   else msg='오늘 운동 하나만 기록하면 연속 기록이 시작돼.';
   
-  const n=run%5;$('#dots').innerHTML=[0,1,2,3,4].map(i=>`<i class="${i<n?'f':''}"></i>`).join('');
+  const n=run%5;$('#dots').innerHTML=[0,1,2,3,4].map(i=>armSvg(i<n?'on':'off',24)).join('');
   $('#stTitle').textContent=`${run}일 연속`;$('#stMsg').textContent=`치팅데이까지 ${5-n}일`;$('#tix').textContent=tickets+'장';
   const wk=['일','월','화','수','목','금','토'];
   const O='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="12" cy="12" r="8.5"/></svg>',X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   $('#week').innerHTML=[6,5,4,3,2,1,0].map(i=>{const d=addD(TODAY,-i),l=S.logs[d],[y,m,dd]=d.split('-').map(Number);
-    const c=l&&l.cheat&&!worked(l)?['c','치팅<br>데이']:worked(l)?['e','']:i===0?['td','']:['x','✕'];
+    const c=l&&l.cheat&&!worked(l)?['c','치팅']:worked(l)?['e',armSvg('on',30)]:i===0?['td',armSvg('today',30)]:['x',armSvg('off',30)];
     return`<div>${i===0?'오늘':wk[new Date(y,m-1,dd).getDay()]}<i class="${c[0]}" aria-label="${c[0]?'치팅데이':worked(l)?'운동함':i===0?'아직':'쉼'}">${c[1]}</i></div>`}).join('');
   const {p}=nutri(L),sets=L.workouts.reduce((a,w)=>a+w.sets,0),cm=(L.cardio||[]).reduce((a,c)=>a+c.min,0);
   $('#todayBox').innerHTML=`<div><strong>${sets}</strong><span class="mut">근력 세트</span></div><div><strong>${Math.round(cm)}분</strong><span class="mut">유산소</span></div><div><strong>${Math.round(p)}g</strong><span class="mut">단백질</span></div><div><strong>${L.sleep??'-'}</strong><span class="mut">수면(시간)</span></div>`;
@@ -676,7 +733,7 @@ function renderFriends(){try{updDot()}catch(e){}
   $('#cheerTxt').textContent=CHEER_IN.length?`${CHEER_IN.join(', ')}님이 응원했어 · +${Math.min(50,CHEER_IN.length*5)} XP`:'';
   const mk=monday(),me={uid:UID,nickname:S.P.name,level:xpInfo(TODAY).lv,weekXp:pubStats().weekXp,weekKey:mk,streak:streakInfo().run,me:true};
   const all=[me,...FR].map(u=>({...u,wx:u.weekKey===mk?(u.weekXp||0):0})).sort((a,b)=>b.wx-a.wx);
-  $('#rankList').innerHTML=all.map((u,i)=>`<div class="rk${u.me?' me':''}"><span class="rn${i<3?' gold':''}">${i+1}</span><div class="rx"><strong>${esc(u.nickname||'')}${u.me?' (나)':''}</strong><span>${esc(titleOf(u.level||1))} · ${u.streak||0}일 연속</span></div><em>${u.wx.toLocaleString()} XP</em></div>`).join('');
+  $('#rankList').innerHTML=all.map((u,i)=>`<div class="rk${u.me?' me':''}"><span class="rn${i<3?' gold':''}">${i+1}</span><div class="rx"><strong>${esc(u.nickname||'')}${u.me?' (나)':''}</strong><span>Lv.${u.level||1} · ${u.streak||0}일 연속</span></div><em>${u.wx.toLocaleString()} XP</em></div>`).join('');
 }
 async function searchNick(){
   const q=$('#fq').value.trim().toLowerCase();if(!q)return;$('#fRes').innerHTML='<p class="mut">찾는 중…</p>';
@@ -710,7 +767,7 @@ const unread=id=>{const c=CHATS[id];return!!(c&&c.lastFrom&&c.lastFrom!==UID&&(c
 const hhmm=t=>{const d=new Date(t);let h=d.getHours(),m=String(d.getMinutes()).padStart(2,'0');return`${h<12?'오전':'오후'} ${h%12||12}:${m}`};
 function openChat(uid){
   const f=FR.find(x=>x.uid===uid);if(!f)return;chatWith=f;
-  $('#chatAv').innerHTML=`<button class="avb" data-pv="${esc(f.uid)}" aria-label="프로필 크게 보기">${avHtml(f)}</button>`;$('#chatName').textContent=f.nickname||'';$('#chatSub').textContent=`${titleOf(f.level||1)} · ${subOf(f)}`;
+  $('#chatAv').innerHTML=`<button class="avb" data-pv="${esc(f.uid)}" aria-label="프로필 크게 보기">${avHtml(f)}</button>`;$('#chatName').textContent=f.nickname||'';$('#chatSub').textContent=`Lv.${f.level||1} · ${subOf(f)}`;
   fitChat();
   $('#chatMs').innerHTML='<p class="mut" style="text-align:center">불러오는 중…</p>';$('#chat').classList.add('on');
   if(chatUnsub)chatUnsub();
@@ -807,7 +864,7 @@ $('#selDel').addEventListener('click',()=>{const n=SEL.size;if(!n)return;
 
 /* ---------- 글꼴 ---------- */
 const FONTS={base:null,round:'Gowun+Dodum',hand:'Poor+Story',cute:'Gaegu:wght@400;700'};
-const FAM={base:['"Noto Sans KR",system-ui,sans-serif','"Black Han Sans","Noto Sans KR",sans-serif'],round:['"Gowun Dodum","Noto Sans KR",sans-serif','"Gowun Dodum","Noto Sans KR",sans-serif'],hand:['"Poor Story","Noto Sans KR",sans-serif','"Poor Story","Noto Sans KR",sans-serif'],cute:['Gaegu,"Noto Sans KR",sans-serif','Gaegu,"Noto Sans KR",sans-serif'],phone:['sans-serif','sans-serif']};
+const FAM={base:['"Noto Sans KR",system-ui,sans-serif','"Noto Sans KR",system-ui,sans-serif'],round:['"Gowun Dodum","Noto Sans KR",sans-serif','"Gowun Dodum","Noto Sans KR",sans-serif'],hand:['"Poor Story","Noto Sans KR",sans-serif','"Poor Story","Noto Sans KR",sans-serif'],cute:['Gaegu,"Noto Sans KR",sans-serif','Gaegu,"Noto Sans KR",sans-serif'],phone:['sans-serif','sans-serif']};
 function applyFont(k){if(!FAM[k])k='base';const r=document.documentElement.style;r.setProperty('--font',FAM[k][0]);r.setProperty('--hfont',FAM[k][1]);
   if(FONTS[k]&&!document.getElementById('f-'+k)){const l=document.createElement('link');l.id='f-'+k;l.rel='stylesheet';l.href=`https://fonts.googleapis.com/css2?family=${FONTS[k]}&display=swap`;document.head.appendChild(l)}
   $('#pFont').value=k;$('#fontTip').textContent=k==='phone'?'폰 설정 글꼴(예: 애플 민트)은 삼성 인터넷 브라우저에서 열 때 주로 적용돼. 크롬에서는 기본 글꼴로 보일 수 있어.':'';}
@@ -847,6 +904,14 @@ $('#pvX').addEventListener('click',closePV);$('#pv').addEventListener('click',e=
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePV()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pv]');if(b){e.stopPropagation();openPV(b.dataset.pv)}},true);
 
+
+/* ---------- Noir & Gold: 알통 아이콘 · 탭 아이콘 ---------- */
+const ARMP="M30 28L46 20L53 27L46 34L42 32L42 57C44 52 48 50 51 51C55 52 58 55 60 58C62 52 66 49 71 49C76 49 79 51 79 55L79 72C79 76 70 78 59 78C48 78 38 77 31 73C25 70 21 66 21 62Z";
+function armSvg(kind,sz){const f=kind==='on'?'#d8b56a':'none',st=kind==='on'?'#d8b56a':kind==='today'?'#d8b56a':'rgba(255,255,255,.22)',da=kind==='today'?' stroke-dasharray="6 5"':'';
+  return `<svg width="${sz}" height="${sz}" viewBox="0 0 100 100" aria-hidden="true"><path fill="${f}" stroke="${st}" stroke-width="${kind==='on'?2:4}" stroke-linejoin="round"${da} d="${ARMP}"/></svg>`}
+const NAVI={home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',log:'M6 4h12v16H6zM9 8h6M9 12h6M9 16h4',diet:'M4 12h16M12 4c4 0 7 3.6 7 8H5c0-4.4 3-8 7-8zM6 16h12l-1 4H7z',friends:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-3.9 3.1-7 7-7s7 3.1 7 7M17 3.5a4 4 0 0 1 0 7.5M22 21c0-3-1.8-5.6-4.5-6.6',album:'M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4'};
+document.querySelectorAll('nav.tabs button').forEach(b=>{const d=NAVI[b.dataset.go];if(d)b.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`)});
+
 const renderAll=()=>{renderHome();renderLog();renderAlbum();renderMe()};
 
 /* ---------- 사진 보기 ---------- */
@@ -884,7 +949,7 @@ $('#cmpA').addEventListener('change',e=>{cmpA=e.target.value;renderAlbum()});$('
 $('#logDate').addEventListener('change',e=>{if(e.target.value){curDate=e.target.value>TODAY?TODAY:e.target.value;renderLog()}});
 $('#exName').addEventListener('input',e=>{const k=EX[e.target.value.trim()];if(k)$('#exPart').value=k});
 $('#exPart').addEventListener('change',()=>{const pt=$('#exPart').value;$('#exOpts').innerHTML=Object.keys(EX).filter(k=>EX[k]===pt).map(k=>`<option value="${k}">`).join('')});
-function lvToast(lv0){const lv1=xpInfo(TODAY).lv;if(lv1<=lv0)return false;const t0=titleOf(lv0),t1=titleOf(lv1);toast(t1!==t0?`레벨 업! Lv.${lv1} · '${t1}' 칭호 획득!`:`레벨 업! Lv.${lv1}`);return true}
+function lvToast(lv0){const lv1=xpInfo(TODAY).lv;if(lv1<=lv0)return false;toast(`레벨 업! Lv.${lv1}`);return true}
 $('#exAdd').addEventListener('click',()=>{const n=$('#exName').value.trim(),s=+$('#exSets').value,pt=$('#exPart').value;if(!n||!(s>0))return toast('운동 이름과 세트 수를 적어줘');
   const before=streakInfo(),lv0=xpInfo(TODAY).lv;day(curDate).workouts.push({name:n,part:pt,sets:Math.min(50,Math.round(s))});$('#exName').value='';touch();
   const after=streakInfo(),part=PARTS[pt];
