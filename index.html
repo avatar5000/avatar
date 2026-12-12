@@ -250,6 +250,30 @@ button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 16px
     </div>
   </section>
 
+  <style>
+  .adm-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+  .adm-sum div{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:12px;text-align:center}
+  .adm-sum strong{display:block;font-family:var(--num);font-weight:300;font-size:26px}.adm-sum span{font-size:12px;color:var(--mut)}
+  .adm-row{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid rgba(255,255,255,.06);width:100%;background:none;text-align:left;min-height:0;font-weight:400;border-radius:0}
+  .adm-row:first-child{border-top:0}.adm-row .nm{flex:1;min-width:0;display:grid;gap:2px}.adm-row .nm strong{font-size:15px;font-weight:500}.adm-row .nm span{font-size:12px;color:var(--mut)}
+  .tag{font-size:11px;padding:2px 8px;border-radius:10px;white-space:nowrap}.tag.ok{background:rgba(216,181,106,.18);color:#d8b56a}.tag.no{background:rgba(255,255,255,.06);color:var(--mut)}.tag.ban{background:rgba(212,60,27,.2);color:#ff8a70}
+  .adm-day{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.06);font-size:14px}.adm-day b{font-weight:500;color:var(--mut)}
+  .adm-ph{display:flex;gap:6px;overflow-x:auto;margin-top:8px}.adm-ph img{width:72px;height:90px;object-fit:cover;border-radius:10px;flex:none}
+  </style>
+  <section class="view" id="v-admin">
+    <div class="sec">
+      <div class="row" style="justify-content:space-between;margin:4px 4px 12px"><h2 style="font-size:20px">관리자</h2><button class="sbtn off" id="admRefresh">새로고침</button></div>
+      <div class="adm-sum" id="admSum"></div>
+      <div class="seg2" id="admSeg"><button class="on" data-af="all">전체</button><button data-af="no">오늘 안 함</button><button data-af="ban">정지</button></div>
+      <div class="card" style="padding:4px 16px"><div id="admList"><p class="mut">불러오는 중…</p></div></div>
+    </div>
+  </section>
+  <div class="pv" id="admPv" role="dialog" aria-modal="true" aria-label="회원 상세"><div class="in" style="max-height:88vh;overflow:auto">
+    <button class="x2" id="admX" aria-label="닫기" style="background:rgba(255,255,255,.08)">✕</button>
+    <div class="tx" style="padding-top:18px"><strong id="admName"></strong><span class="mut" id="admInfo"></span>
+      <div id="admDays"></div><div class="adm-ph" id="admPh"></div>
+      <button class="danger" id="admBan" style="margin-top:10px"></button></div></div></div>
+  <div class="gate" id="banned" style="justify-content:center;align-items:center;text-align:center;padding:30px;gap:12px"><h1 style="font-size:24px">이용이 정지된 계정이야</h1><p class="mut" style="margin:0">관리자에게 문의해줘.</p><button class="danger" style="width:auto;padding:0 20px" onclick="firebase.auth().signOut().then(()=>location.reload())">로그아웃</button></div>
   <section class="view" id="v-album">
     <div class="sec">
       <div class="card"><h2>오운완 앨범</h2>
@@ -273,6 +297,7 @@ button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 16px
       <div class="row" style="flex-wrap:nowrap"><div class="field" style="flex:1"><label for="pH">키 (cm)</label><input id="pH" type="number" min="130" max="210"></div><div class="field" style="flex:1"><label for="pW">몸무게 (kg)</label><input id="pW" type="number" min="35" max="180"></div></div>
       <p class="mut">몸무게로 하루 단백질 목표(몸무게×1.6g)를 계산해. 사진과 기록은 이 폰 안에만 저장돼.</p>
       <p class="mut" id="acct" style="margin:0 0 10px"></p>
+      <button class="btn2" id="adminBtn" style="display:none;width:100%;margin-bottom:8px;background:var(--yolk);color:#0b0b0c" data-go="admin">관리자 페이지</button>
       <button class="danger" id="logout" style="margin-bottom:8px">로그아웃</button>
       <button class="danger" id="reset">운동·식사 기록 모두 지우기</button>
       <p class="mut" style="margin:8px 0 0">사진은 지워지지 않아. 사진은 앨범에서 하나씩 지울 수 있어.</p>
@@ -534,8 +559,10 @@ const tx=fn=>new Promise(res=>{if(!UID)return res(false);const ops=[],col=uref()
   fn({put:p=>ops.push(col.doc(p.id).set({date:p.date,memo:p.memo||'',ts:p.ts,data:p.data})),delete:id=>ops.push(col.doc(id).delete())});
   Promise.all(ops).then(()=>res(true),()=>{toast('사진 저장 실패. 인터넷 연결을 확인해줘');res(false)})});
 const fixLogs=()=>{for(const L of Object.values(S.logs)){L.workouts=L.workouts||[];L.cardio=L.cardio||[];L.meals=L.meals||[];if(L.sleep===undefined)L.sleep=null}};
+let BANNED=false,IS_ADMIN=false;
 async function loadCloud(){
   const [u,lg,ph]=await Promise.all([uref().get(),uref().collection('logs').get(),uref().collection('photos').get()]);
+  BANNED=!!(u.exists&&u.data().banned);
   if(u.exists){const d=u.data();S.P={name:d.nickname||'',sex:d.sex||'m',height:d.height||175,weight:d.weight||70,profile:d.profile||null,crop:d.crop||null};
     S.logs={};lg.forEach(x=>{S.logs[x.id]=x.data()});fixLogs();snap={};for(const k in S.logs)snap[k]=JSON.stringify(S.logs[k])}
   else{snap={}}
@@ -912,6 +939,43 @@ function armSvg(kind,sz){const f=kind==='on'?'#d8b56a':'none',st=kind==='on'?'#d
 const NAVI={home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',log:'M6 4h12v16H6zM9 8h6M9 12h6M9 16h4',diet:'M4 12h16M12 4c4 0 7 3.6 7 8H5c0-4.4 3-8 7-8zM6 16h12l-1 4H7z',friends:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-3.9 3.1-7 7-7s7 3.1 7 7M17 3.5a4 4 0 0 1 0 7.5M22 21c0-3-1.8-5.6-4.5-6.6',album:'M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4'};
 document.querySelectorAll('nav.tabs button').forEach(b=>{const d=NAVI[b.dataset.go];if(d)b.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`)});
 
+
+/* ---------- 관리자 ---------- */
+let ADM=[],admFilter='all',admSel=null;
+async function checkAdmin(){try{await fs.collection('admin').doc('check').get();IS_ADMIN=true;$('#adminBtn').style.display=''}catch(e){IS_ADMIN=false}}
+const agoTxt=ts=>{if(!ts||!ts.toMillis)return'접속 기록 없음';const m=Math.round((Date.now()-ts.toMillis())/60000);return m<1?'방금 접속':m<60?`${m}분 전 접속`:m<1440?`${Math.round(m/60)}시간 전 접속`:`${Math.round(m/1440)}일 전 접속`};
+async function loadAdmin(){if(!IS_ADMIN)return;$('#admList').innerHTML='<p class="mut">불러오는 중…</p>';
+  try{const r=await fs.collection('users').get();ADM=[];r.forEach(d=>ADM.push({uid:d.id,...d.data()}));renderAdmin()}catch(e){$('#admList').innerHTML='<p class="mut">불러오지 못했어. 보안 규칙을 확인해줘</p>'}}
+const doneToday=u=>u.todayKey===TODAY&&u.todayDone;
+function renderAdmin(){
+  const act=ADM.filter(u=>u.nickname);const n=act.length,d=act.filter(doneToday).length,b=act.filter(u=>u.banned).length;
+  $('#admSum').innerHTML=`<div><strong>${n}</strong><span>전체 회원</span></div><div><strong>${d}</strong><span>오늘 운동</span></div><div><strong>${n-d}</strong><span>오늘 안 함</span></div>`;
+  let list=act.filter(u=>admFilter==='all'||(admFilter==='no'&&!doneToday(u)&&!u.banned)||(admFilter==='ban'&&u.banned));
+  list.sort((a,b)=>(doneToday(a)-doneToday(b))||((b.streak||0)-(a.streak||0)));
+  $('#admList').innerHTML=list.length?list.map(u=>`<button class="adm-row" data-adm="${esc(u.uid)}">${avHtml(u)}<div class="nm"><strong>${esc(u.nickname)}${u.uid===UID?' (나)':''}</strong><span>Lv.${u.level||1} · ${u.streak||0}일 연속 · ${esc(agoTxt(u.updated))}</span><span>${esc(doneToday(u)?('오늘 '+(u.todayText||'운동 완료')):'오늘 아직 기록 없음')}</span></div>${u.banned?'<span class="tag ban">정지</span>':doneToday(u)?'<span class="tag ok">완료</span>':'<span class="tag no">아직</span>'}</button>`).join(''):'<p class="mut">해당하는 회원이 없어</p>';
+}
+async function openAdm(uid){const u=ADM.find(x=>x.uid===uid);if(!u)return;admSel=u;
+  $('#admName').textContent=u.nickname;$('#admInfo').textContent=`Lv.${u.level||1} · ${u.streak||0}일 연속 · 이번 주 ${(u.weekKey===monday()?u.weekXp||0:0).toLocaleString()} XP · ${agoTxt(u.updated)}`;
+  $('#admBan').textContent=u.banned?'정지 해제':'계정 정지';$('#admDays').innerHTML='<p class="mut">기록 불러오는 중…</p>';$('#admPh').innerHTML='';$('#admPv').classList.add('on');
+  const from=addD(TODAY,-6);
+  try{const lg=await fs.collection('users').doc(uid).collection('logs').where(firebase.firestore.FieldPath.documentId(),'>=',from).get();const L={};lg.forEach(d=>L[d.id]=d.data());
+    let h='';for(let i=0;i<7;i++){const d=addD(TODAY,-i),x=L[d];let t='—';
+      if(x){const w=(x.workouts||[]).map(w=>`${w.name} ${w.sets}세트`),c=(x.cardio||[]).map(c=>`${c.name} ${hm(c.min)}`);const {p}=nutri({meals:x.meals||[]});
+        const parts=[...w,...c];if(x.cheat)parts.unshift('치팅데이');t=(parts.join(', ')||'운동 없음')+(x.meals&&x.meals.length?` · 단백질 ${Math.round(p)}g`:'')+(x.sleep!=null?` · 수면 ${x.sleep}h`:'')}
+      h+=`<div class="adm-day"><b>${i===0?'오늘':md(d)}</b><span>${esc(t)}</span></div>`}
+    $('#admDays').innerHTML=h}catch(e){$('#admDays').innerHTML='<p class="mut">기록을 볼 수 없어. 보안 규칙을 확인해줘</p>'}
+  try{const ph=await fs.collection('users').doc(uid).collection('photos').where('date','>=',from).get();const a=[];ph.forEach(d=>a.push(d.data()));a.sort((x,y)=>x.date<y.date?1:-1);
+    $('#admPh').innerHTML=a.length?a.map(p=>`<img src="${esc(p.data)}" alt="${esc(p.date)} 오운완">`).join(''):'<span class="mut">최근 7일 오운완 사진 없음</span>'}catch(e){}
+}
+document.addEventListener('click',e=>{const r=e.target.closest('[data-adm]');if(r){openAdm(r.dataset.adm);return}
+  const f=e.target.closest('[data-af]');if(f){admFilter=f.dataset.af;document.querySelectorAll('[data-af]').forEach(b=>b.classList.toggle('on',b===f));renderAdmin()}});
+$('#admX').addEventListener('click',()=>$('#admPv').classList.remove('on'));
+$('#admPv').addEventListener('click',e=>{if(e.target.id==='admPv')$('#admPv').classList.remove('on')});
+$('#admRefresh').addEventListener('click',loadAdmin);
+$('#admBan').addEventListener('click',()=>{const u=admSel;if(!u)return;if(u.uid===UID)return toast('내 계정은 정지할 수 없어');
+  ask(u.banned?'정지 해제':'계정 정지',u.banned?`'${u.nickname}'님의 정지를 해제하시겠습니까?`:`'${u.nickname}'님의 계정을 정지하시겠습니까? 정지되면 앱을 사용할 수 없습니다.`,async()=>{
+    try{await fs.collection('users').doc(u.uid).set({banned:!u.banned},{merge:true});u.banned=!u.banned;$('#admBan').textContent=u.banned?'정지 해제':'계정 정지';renderAdmin();toast(u.banned?'계정을 정지했어':'정지를 해제했어')}catch(err){toast('변경 실패. 보안 규칙을 확인해줘')}})});
+
 const renderAll=()=>{renderHome();renderLog();renderAlbum();renderMe()};
 
 /* ---------- 사진 보기 ---------- */
@@ -931,7 +995,7 @@ $('#vDel').addEventListener('click',async()=>{if(!delArmed){delArmed=true;$('#vD
 
 /* ---------- 이벤트 ---------- */
 let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)}
-function go(v){document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===v));window.scrollTo(0,0);if(v==='friends')loadFriends();if(v!=='album'&&selMode)endSel();else updSel()}
+function go(v){document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===v));window.scrollTo(0,0);if(v==='friends')loadFriends();if(v==='admin')loadAdmin();if(v!=='album'&&selMode)endSel();else updSel()}
 const touch=()=>{S.sample=false;save();renderAll()};
 let upDate=null,upProfile=false;
 const pick=(date,asProfile)=>{upDate=date;upProfile=asProfile;$('#fileIn').value='';$('#fileIn').click()};
@@ -955,7 +1019,7 @@ $('#exAdd').addEventListener('click',()=>{const n=$('#exName').value.trim(),s=+$
   const after=streakInfo(),part=PARTS[pt];
   if(lvToast(lv0)){}
   else if(after.tickets>before.tickets)toast('5일 연속 달성! 치팅권 1장 획득');
-  else toast(part?`${n} ${s}세트! ${part}이 조금씩 단단해지는 중`:`${n} ${s}세트 기록 완료`);
+  else toast(part?`${n} ${s}세트! ${part}${((part.charCodeAt(part.length-1)-0xAC00)%28)?'이':'가'} 조금씩 단단해지는 중`:`${n} ${s}세트 기록 완료`);
 });
 $('#caAdd').addEventListener('click',()=>{const n=$('#caName').value.trim(),a=+$('#caAmt').value,u=$('#caUnit').value;if(!n||!(a>0))return toast('종목과 시간을 적어줘');
   const min=Math.min(1440,Math.round(u==='h'?a*60:a)),before=streakInfo(),lv0=xpInfo(TODAY).lv;day(curDate).cardio.push({name:n,min});$('#caName').value='';touch();
@@ -1006,7 +1070,9 @@ auth.onAuthStateChanged(async u=>{
   if(!u){UID=null;gate('loading',false);gate('gate',true);return}
   UID=u.uid;gate('gate',false);gate('loading',true);
   let hasNick=false;try{hasNick=await loadCloud()}catch(e){toast('기록을 불러오지 못했어. 인터넷 연결을 확인해줘')}
-  gate('loading',false);renderAll();
+  gate('loading',false);
+  if(BANNED){gate('banned',true);return}
+  renderAll();checkAdmin();
   if(!hasNick)openNick(true,(u.displayName||'').replace(/\s+/g,'').slice(0,10));else cloudSave();
   loadFriends().then(startLive);
 });
