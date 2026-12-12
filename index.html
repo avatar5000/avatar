@@ -140,7 +140,7 @@ button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 16px
       </div>
       <div class="card"><h2>근력 운동</h2>
         <div class="add5"><select id="exPart" aria-label="부위"><option value="shoulder">어깨</option><option value="chest">가슴</option><option value="back">등</option><option value="legs">하체</option><option value="arm">팔</option><option value="core">복근</option></select><input id="exName" list="exOpts" placeholder="운동 이름 (예: 핵스쿼트)"><input id="exSets" type="number" min="1" max="50" value="3" aria-label="세트 수"><button class="btn2" id="exAdd">추가</button></div>
-        <p class="mut" style="margin:6px 0 0">부위 · 운동 이름 · 세트 수 순서로 넣어. 목록에 있는 운동은 부위가 자동으로 맞춰져.</p>
+        <p class="mut" style="margin:6px 0 0">부위 · 운동 이름 · 세트 수 순서로 넣어 주세요. 목록에 있는 운동은 부위가 자동으로 맞춰져요.</p>
         <ul class="list" id="exList"></ul>
       </div>
       <div class="card"><h2>유산소 운동</h2>
@@ -197,7 +197,7 @@ button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 16px
   <section class="view" id="v-diet">
     <div class="sec">
       <div class="card"><h2>식단 짜기</h2>
-        <p class="mut" style="margin:-4px 0 10px">먹고 싶은 탄수화물·단백질·지방 양을 넣으면 음식을 몇 g 먹으면 되는지 계산해줘.</p>
+        <p class="mut" style="margin:-4px 0 10px">먹고 싶은 탄수화물·단백질·지방 양을 넣으면 음식을 몇 g 먹으면 되는지 계산해 드려요.</p>
         <div class="chips" id="presets"></div>
         <div class="mac"><div class="field"><label for="tC">탄수화물 (g)</label><input id="tC" type="number" min="0" max="500" value="40"></div><div class="field"><label for="tP">단백질 (g)</label><input id="tP" type="number" min="0" max="300" value="30"></div><div class="field"><label for="tF">지방 (g)</label><input id="tF" type="number" min="0" max="200" value="20"></div></div>
         <div class="pick">
@@ -212,7 +212,7 @@ button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 16px
         <p class="mut" id="dNote" style="margin:10px 0 0"></p>
         <div class="row" style="flex-wrap:nowrap;margin-top:12px"><select id="dMeal" style="width:6em" aria-label="끼니"><option>1끼</option><option>2끼</option><option>3끼</option><option>4끼</option><option>5끼</option><option>6끼</option><option>간식</option></select><button class="btn2" id="dAdd" style="flex:1">오늘 기록에 넣기</button></div>
       </div>
-      <div class="card"><h2>음식별 영양소 (100g당)</h2><p class="mut" style="margin:-4px 0 8px">일반적인 대략값이야. 기록할 때도 이 값으로 자동 계산돼.</p>
+      <div class="card"><h2>음식별 영양소 (100g당)</h2><p class="mut" style="margin:-4px 0 8px">일반적인 대략값이에요. 기록할 때도 이 값으로 자동 계산돼요.</p>
         <table class="res"><thead><tr><th>음식</th><th>탄</th><th>단</th><th>지</th><th>kcal</th></tr></thead><tbody id="fTable"></tbody></table>
       </div>
     </div>
@@ -273,12 +273,12 @@ button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 16px
     <div class="tx" style="padding-top:18px"><strong id="admName"></strong><span class="mut" id="admInfo"></span>
       <div id="admDays"></div><div class="adm-ph" id="admPh"></div>
       <button class="danger" id="admBan" style="margin-top:10px"></button></div></div></div>
-  <div class="gate" id="banned" style="justify-content:center;align-items:center;text-align:center;padding:30px;gap:12px"><h1 style="font-size:24px">이용이 정지된 계정이야</h1><p class="mut" style="margin:0">관리자에게 문의해줘.</p><button class="danger" style="width:auto;padding:0 20px" onclick="firebase.auth().signOut().then(()=>location.reload())">로그아웃</button></div>
+  <div class="gate" id="banned" style="justify-content:center;align-items:center;text-align:center;padding:30px;gap:12px"><h1 style="font-size:24px">이용이 정지된 계정입니다</h1><p class="mut" style="margin:0">관리자에게 문의해 주세요.</p><button class="danger" style="width:auto;padding:0 20px" onclick="firebase.auth().signOut().then(()=>location.reload())">로그아웃</button></div>
   <section class="view" id="v-album">
     <div class="sec">
       <div class="card"><h2>오운완 앨범</h2>
         <div class="row" style="flex-wrap:nowrap"><button class="addbig" id="albumAdd" style="flex:1">사진 올리기 (여러 장 가능)</button><button class="btn2" id="selBtn" style="flex:none">선택</button></div>
-        <p class="mut" style="margin:8px 0 0">사진을 누르면 크게 보기, 날짜·메모 수정, 프로필로 정하기를 할 수 있어.</p>
+        <p class="mut" style="margin:8px 0 0">사진을 누르면 크게 보기, 날짜·메모 수정, 프로필로 정하기를 할 수 있어요.</p>
         <div id="album"></div>
       </div>
       <div class="card" id="cmpCard"><h2>처음 vs 지금</h2>
@@ -295,12 +295,12 @@ button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 16px
       <div class="field"><label for="pFont">글꼴</label><select id="pFont"><option value="base">기본 (아바타 글꼴)</option><option value="round">동글동글 (고운돋움)</option><option value="hand">손글씨 (푸어스토리)</option><option value="cute">귀여운 손글씨 (개구)</option><option value="phone">내 폰 글꼴</option></select><p class="mut" id="fontTip" style="margin:4px 0 0"></p></div>
       <div class="field"><label for="pSex">성별</label><select id="pSex"><option value="m">남</option><option value="f">여</option></select></div>
       <div class="row" style="flex-wrap:nowrap"><div class="field" style="flex:1"><label for="pH">키 (cm)</label><input id="pH" type="number" min="130" max="210"></div><div class="field" style="flex:1"><label for="pW">몸무게 (kg)</label><input id="pW" type="number" min="35" max="180"></div></div>
-      <p class="mut">몸무게로 하루 단백질 목표(몸무게×1.6g)를 계산해. 사진과 기록은 이 폰 안에만 저장돼.</p>
+      <p class="mut">몸무게로 하루 단백질 목표(몸무게×1.6g)를 계산해요. 기록과 사진은 서버에 안전하게 저장돼요.</p>
       <p class="mut" id="acct" style="margin:0 0 10px"></p>
       <button class="btn2" id="adminBtn" style="display:none;width:100%;margin-bottom:8px;background:var(--yolk);color:#0b0b0c" data-go="admin">관리자 페이지</button>
       <button class="danger" id="logout" style="margin-bottom:8px">로그아웃</button>
       <button class="danger" id="reset">운동·식사 기록 모두 지우기</button>
-      <p class="mut" style="margin:8px 0 0">사진은 지워지지 않아. 사진은 앨범에서 하나씩 지울 수 있어.</p>
+      <p class="mut" style="margin:8px 0 0">사진은 지워지지 않아요. 사진은 앨범에서 지울 수 있어요.</p>
     </div></div>
   </section>
 
@@ -359,7 +359,7 @@ button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 16px
   <div class="crop" id="crop" role="dialog" aria-modal="true" aria-label="프로필 사진 위치 조정">
     <strong style="font-size:18px">프로필 사진 위치 맞추기</strong>
     <div class="cbox" id="cBox"><img id="cImg" alt=""></div>
-    <p style="margin:0;font-size:14px;opacity:.8;text-align:center">사진을 끌어서 옮기고, 두 손가락이나 아래 막대로 확대해</p>
+    <p style="margin:0;font-size:14px;opacity:.8;text-align:center">사진을 끌어서 옮기고, 두 손가락이나 아래 막대로 확대해 주세요</p>
     <div class="zr"><span aria-hidden="true">−</span><input type="range" id="cZoom" min="1" max="4" step="0.01" value="1" aria-label="확대"><span aria-hidden="true">+</span></div>
     <div class="bt"><button id="cCancel" style="background:#2a2a2c;color:#fff">취소</button><button id="cSave" style="background:var(--yolk);color:#121212">저장</button></div>
   </div>
@@ -401,11 +401,11 @@ button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 16px
   .gate .gbtn{height:54px;border-radius:27px;background:var(--yolk);color:#121212;font-size:16px}
   .gate .err{color:#d43c1b;font-size:14px;min-height:20px;margin:0}
   </style>
-  <div class="gate" id="gate"><div class="hero"><div class="logo" aria-hidden="true"><svg viewBox="0 0 100 100" width="84" height="84"><defs><linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e1aa"/><stop offset=".55" stop-color="#d8b56a"/><stop offset="1" stop-color="#9c7834"/></linearGradient></defs><path fill="url(#ag)" stroke="url(#ag)" stroke-width="2" stroke-linejoin="round" d="M30 28L46 20L53 27L46 34L42 32L42 57C44 52 48 50 51 51C55 52 58 55 60 58C62 52 66 49 71 49C76 49 79 51 79 55L79 72C79 76 70 78 59 78C48 78 38 77 31 73C25 70 21 66 21 62Z"/></svg></div><h1>AVATAR</h1><p style="margin:0;font-size:14px;color:#a7a298;letter-spacing:.04em">기록하고, 남기고, 함께 버티자</p></div>
+  <div class="gate" id="gate"><div class="hero"><div class="logo" aria-hidden="true"><svg viewBox="0 0 100 100" width="84" height="84"><defs><linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e1aa"/><stop offset=".55" stop-color="#d8b56a"/><stop offset="1" stop-color="#9c7834"/></linearGradient></defs><path fill="url(#ag)" stroke="url(#ag)" stroke-width="2" stroke-linejoin="round" d="M30 28L46 20L53 27L46 34L42 32L42 57C44 52 48 50 51 51C55 52 58 55 60 58C62 52 66 49 71 49C76 49 79 51 79 55L79 72C79 76 70 78 59 78C48 78 38 77 31 73C25 70 21 66 21 62Z"/></svg></div><h1>AVATAR</h1><p style="margin:0;font-size:14px;color:#a7a298;letter-spacing:.04em">기록하고, 남기고, 함께 버텨요</p></div>
     <div class="panel"><button class="gbtn" id="gLogin">Google로 시작하기</button><p class="err" id="gErr"></p></div></div>
-  <div class="gate" id="nickGate"><div class="hero"><h1 id="nickTitle">닉네임 정하기</h1><p style="margin:0;font-size:16px;opacity:.92">친구들한테 보이는 이름이야. 나중에 바꿀 수 있어.</p></div>
+  <div class="gate" id="nickGate"><div class="hero"><h1 id="nickTitle">닉네임 정하기</h1><p style="margin:0;font-size:16px;opacity:.92">친구들에게 보이는 이름이에요. 나중에 바꿀 수 있어요.</p></div>
     <div class="panel"><label class="field" style="margin:0"><span class="lb">닉네임 (2~10자)</span><input id="nickIn" maxlength="10" autocomplete="off"></label>
-    <p class="err" id="nickErr"></p><button class="gbtn" id="nickOk">이 닉네임으로 할게</button><button class="danger" id="nickCancel" style="display:none">취소</button></div></div>
+    <p class="err" id="nickErr"></p><button class="gbtn" id="nickOk">이 닉네임으로 할게요</button><button class="danger" id="nickCancel" style="display:none">취소</button></div></div>
   <div class="gate" id="loading" style="justify-content:center;align-items:center;font-size:18px;font-weight:700;gap:4px"><div class="logo sm" aria-hidden="true"><svg viewBox="0 0 100 100" width="56" height="56"><path fill="#d8b56a" stroke="#d8b56a" stroke-width="2" stroke-linejoin="round" d="M30 28L46 20L53 27L46 34L42 32L42 57C44 52 48 50 51 51C55 52 58 55 60 58C62 52 66 49 71 49C76 49 79 51 79 55L79 72C79 76 70 78 59 78C48 78 38 77 31 73C25 70 21 66 21 62Z"/></svg></div>기록 불러오는 중…</div>
   <div class="selbar" id="selBar" role="region" aria-label="사진 선택"><strong id="selN" style="flex:1">0장 선택</strong><button id="selAll" style="background:transparent;color:var(--bg);border:1px solid rgba(127,127,127,.6)">전체</button><button id="selCancel" style="background:transparent;color:var(--bg);border:1px solid rgba(127,127,127,.6)">취소</button><button id="selDel" style="background:#d43c1b;color:#fff">삭제</button></div>
   <div class="toast" id="toast" role="status"></div>
@@ -547,7 +547,7 @@ function cloudSave(){
   const b=fs.batch();let n=0;
   for(const [d,L] of Object.entries(S.logs)){const j=JSON.stringify(L);if(snap[d]!==j){b.set(uref().collection('logs').doc(d),JSON.parse(j));snap[d]=j;n++}}
   for(const d of Object.keys(snap))if(!S.logs[d]){b.delete(uref().collection('logs').doc(d));delete snap[d];n++}
-  if(n)b.commit().catch(()=>toast('서버 저장 실패. 인터넷 연결을 확인해줘'));
+  if(n)b.commit().catch(()=>toast('서버 저장에 실패했어요. 인터넷 연결을 확인해 주세요'));
 }
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}cloudSave()};
 const day=d=>S.logs[d]||(S.logs[d]={workouts:[],cardio:[],meals:[],sleep:null});
@@ -557,7 +557,7 @@ const hm=m=>m>=60?`${Math.floor(m/60)}시간${m%60?' '+Math.round(m%60)+'분':''
 let PH=[];
 const tx=fn=>new Promise(res=>{if(!UID)return res(false);const ops=[],col=uref().collection('photos');
   fn({put:p=>ops.push(col.doc(p.id).set({date:p.date,memo:p.memo||'',ts:p.ts,data:p.data})),delete:id=>ops.push(col.doc(id).delete())});
-  Promise.all(ops).then(()=>res(true),()=>{toast('사진 저장 실패. 인터넷 연결을 확인해줘');res(false)})});
+  Promise.all(ops).then(()=>res(true),()=>{toast('사진 저장에 실패했어요. 인터넷 연결을 확인해 주세요');res(false)})});
 const fixLogs=()=>{for(const L of Object.values(S.logs)){L.workouts=L.workouts||[];L.cardio=L.cardio||[];L.meals=L.meals||[];if(L.sleep===undefined)L.sleep=null}};
 let BANNED=false,IS_ADMIN=false;
 async function loadCloud(){
@@ -617,7 +617,7 @@ function streakInfo(){
 let curDate=TODAY;
 function renderHome(){
   const P=S.P,g=growth(TODAY),gy=growth(addD(TODAY,-1)),{run,tickets}=streakInfo(),L=S.logs[TODAY]||{workouts:[],cardio:[],meals:[],sleep:null};
-  $('#hello').textContent=P.name||'닉네임을 정해줘';
+  $('#hello').textContent=P.name||'닉네임을 정해 주세요';
   const XI=xpInfo(TODAY),lv=XI.lv,ttl=titleOf(lv);$('#lv').innerHTML='<span class="lvp">Lv.</span>'+lv+(lv>=100?'<span class="lvp"> MAX</span>':'');$('#ttl').textContent=ttl;
   $('#xpBar').style.width=(lv>=100?100:XI.cur/XI.next*100).toFixed(1)+'%';$('#xpTxt').textContent=lv>=100?'최고 레벨 달성!':`${XI.cur} / ${XI.next} XP`;
   renderTitles(lv);
@@ -627,12 +627,12 @@ function renderHome(){
   $('#ttl').style.display='none';$('#ptl').textContent=titleOf(xpInfo(TODAY).lv);
   const sl=(S.logs[addD(TODAY,-1)]||{}).sleep,shotToday=PH.some(p=>p.date===TODAY);
   let msg;
-  if(L.cheat)msg='오늘은 치팅데이! 5일 동안 잘 버텼으니 맘 편히 먹어.';
-  else if(run%5===4)msg='하루만 더 기록하면 치팅권 획득! 오늘 운동 하나만 적어줘.';
-  else if(worked(L)&&!shotToday)msg='오늘 운동 끝났으면 오운완 한 장 남겨. 한 달 뒤에 비교하면 소름 돋아.';
-  else if(sl!=null&&sl<6)msg=`어제 ${sl}시간 잤네. 근육은 잘 때 커져. 오늘은 7시간 도전!`;
-  else if(run>=1)msg=`${run}일 연속 기록 중. 몸이 기억하기 시작했어.`;
-  else msg='오늘 운동 하나만 기록하면 연속 기록이 시작돼.';
+  if(L.cheat)msg='오늘은 치팅데이! 5일 동안 잘 버텼으니 맘 편히 드세요.';
+  else if(run%5===4)msg='하루만 더 기록하면 치팅권 획득! 오늘 운동 하나만 기록해 보세요.';
+  else if(worked(L)&&!shotToday)msg='오늘 운동이 끝났다면 오운완 한 장 남겨 보세요. 한 달 뒤에 비교하면 놀라워요.';
+  else if(sl!=null&&sl<6)msg=`어제 ${sl}시간 주무셨네요. 근육은 잘 때 커져요. 오늘은 7시간 도전!`;
+  else if(run>=1)msg=`${run}일 연속 기록 중. 몸이 기억하기 시작했어요.`;
+  else msg='오늘 운동 하나만 기록하면 연속 기록이 시작돼요.';
   
   const n=run%5;$('#dots').innerHTML=[0,1,2,3,4].map(i=>armSvg(i<n?'on':'off',24)).join('');
   $('#stTitle').textContent=`${run}일 연속`;$('#stMsg').textContent=`치팅데이까지 ${5-n}일`;$('#tix').textContent=tickets+'장';
@@ -644,28 +644,28 @@ function renderHome(){
   const {p}=nutri(L),sets=L.workouts.reduce((a,w)=>a+w.sets,0),cm=(L.cardio||[]).reduce((a,c)=>a+c.min,0);
   $('#todayBox').innerHTML=`<div><strong>${sets}</strong><span class="mut">근력 세트</span></div><div><strong>${Math.round(cm)}분</strong><span class="mut">유산소</span></div><div><strong>${Math.round(p)}g</strong><span class="mut">단백질</span></div><div><strong>${L.sleep??'-'}</strong><span class="mut">수면(시간)</span></div>`;
   $('#bars').innerHTML=Object.keys(PARTS).map(k=>{const d=(g[k]-gy[k])*100;return`<div class="bar"><span>${PARTS[k]}</span><b><span style="width:${Math.max(2,g[k]*100).toFixed(1)}%"></span></b><em class="${d>0?'up':''}">${d>0?'+'+d.toFixed(1)+'%':Math.round(g[k]*100)+'%'}</em></div>`}).join('')+(()=>{let wm=0;for(let i=0;i<7;i++){const l=S.logs[addD(TODAY,-i)];if(l)wm+=(l.cardio||[]).reduce((a,c)=>a+c.min,0)}
-    return`<div class="bar"><span>유산소</span><b><span style="width:${Math.max(2,Math.min(100,wm/150*100)).toFixed(1)}%;background:var(--acc)"></span></b><em>${hm(wm)}</em></div><p class="mut" style="margin:2px 0 0">유산소는 최근 7일 합계 · 주 150분이 권장량</p>`})();
+    return`<div class="bar"><span>유산소</span><b><span style="width:${Math.max(2,Math.min(100,wm/150*100)).toFixed(1)}%;background:var(--acc)"></span></b><em>${hm(wm)}</em></div><p class="mut" style="margin:2px 0 0">유산소는 최근 7일 합계 · 주 150분이 권장량이에요</p>`})();
 }
 function renderTitles(lv){const cur=TITLES.filter(t=>lv>=t[0]).at(-1)[0];$('#titles').innerHTML=TITLES.map(([l,n])=>`<div class="${l===cur?'now':lv>=l?'got':''}"><b>Lv.${l}</b><span>${titleName(n)}</span><em>${l===cur?'지금':lv>=l?'획득':'잠김'}</em></div>`).join('')}
 function renderLog(){
   const L=day(curDate);$('#logDate').value=curDate;
   const shots=sorted().filter(p=>p.date===curDate);
   $('#dayShots').innerHTML=shots.map(p=>`<button data-view="${p.id}" aria-label="사진 보기"><img src="${p.data}" alt=""></button>`).join('');
-  $('#exList').innerHTML=L.workouts.length?L.workouts.map((w,i)=>`<li><span>${esc(w.name)} <span class="mut">· ${PARTS[w.part||EX[w.name]]||'기타'}</span></span><span class="r">${w.sets}세트<button class="x" data-del="w${i}" aria-label="삭제">✕</button></span></li>`).join(''):'<li class="mut">아직 운동 기록이 없어</li>';
-  $('#caList').innerHTML=L.cardio.length?L.cardio.map((c,i)=>`<li><span>${esc(c.name)}</span><span class="r">${hm(c.min)}<button class="x" data-del="c${i}" aria-label="삭제">✕</button></span></li>`).join('')+`<li><span class="mut">합계</span><span class="r"><b>${hm(L.cardio.reduce((a,c)=>a+c.min,0))}</b></span></li>`:'<li class="mut">아직 유산소 기록이 없어</li>';
+  $('#exList').innerHTML=L.workouts.length?L.workouts.map((w,i)=>`<li><span>${esc(w.name)} <span class="mut">· ${PARTS[w.part||EX[w.name]]||'기타'}</span></span><span class="r">${w.sets}세트<button class="x" data-del="w${i}" aria-label="삭제">✕</button></span></li>`).join(''):'<li class="mut">아직 운동 기록이 없어요</li>';
+  $('#caList').innerHTML=L.cardio.length?L.cardio.map((c,i)=>`<li><span>${esc(c.name)}</span><span class="r">${hm(c.min)}<button class="x" data-del="c${i}" aria-label="삭제">✕</button></span></li>`).join('')+`<li><span class="mut">합계</span><span class="r"><b>${hm(L.cardio.reduce((a,c)=>a+c.min,0))}</b></span></li>`:'<li class="mut">아직 유산소 기록이 없어요</li>';
   const groups={};L.meals.forEach((m,i)=>(groups[m.meal]=groups[m.meal]||[]).push([m,i]));
   const {p,k}=nutri(L);
-  $('#mealList').innerHTML=(Object.keys(groups).sort().map(g=>`<div class="meal-h">${esc(g)}</div><ul class="list">${groups[g].map(([m,i])=>{const f=FOOD[m.food];return`<li><span>${esc(m.food)} ${m.g}g${f?'':' <span class="mut">(추정치)</span>'}</span><span class="r">${cpf(f||UNK,m.g)}<button class="x" data-del="m${i}" aria-label="삭제">✕</button></span></li>`}).join('')}</ul>`).join('')||'<p class="mut">아직 식사 기록이 없어</p>')+(L.meals.length?`<div class="sum"><span>합계</span><span>탄 ${Math.round(nutri(L).c)} · 단 ${Math.round(p)} · 지 ${Math.round(nutri(L).f)}g · ${Math.round(k)}kcal</span></div><p class="mut" style="margin:4px 0 0">목표 단백질 ${Math.round(S.P.weight*1.6)}g (몸무게×1.6)</p>`:'');
+  $('#mealList').innerHTML=(Object.keys(groups).sort().map(g=>`<div class="meal-h">${esc(g)}</div><ul class="list">${groups[g].map(([m,i])=>{const f=FOOD[m.food];return`<li><span>${esc(m.food)} ${m.g}g${f?'':' <span class="mut">(추정치)</span>'}</span><span class="r">${cpf(f||UNK,m.g)}<button class="x" data-del="m${i}" aria-label="삭제">✕</button></span></li>`}).join('')}</ul>`).join('')||'<p class="mut">아직 식사 기록이 없어요</p>')+(L.meals.length?`<div class="sum"><span>합계</span><span>탄 ${Math.round(nutri(L).c)} · 단 ${Math.round(p)} · 지 ${Math.round(nutri(L).f)}g · ${Math.round(k)}kcal</span></div><p class="mut" style="margin:4px 0 0">목표 단백질 ${Math.round(S.P.weight*1.6)}g (몸무게×1.6)</p>`:'');
   $('#sleep').value=L.sleep??'';
-  const s=L.sleep;$('#sleepTip').textContent=s==null?'몇 시간 잤는지 적어줘':s>=7?'완벽해. 근성장 효율 100%':s>=6?'괜찮아. 근성장 효율 80%':s>=5?'조금 부족해. 근성장 효율 60%':'회복이 많이 부족해. 근성장 효율 40%';
+  const s=L.sleep;$('#sleepTip').textContent=s==null?'몇 시간 잤는지 적어 주세요':s>=7?'완벽해요. 근성장 효율 100%':s>=6?'괜찮아요. 근성장 효율 80%':s>=5?'조금 부족해요. 근성장 효율 60%':'회복이 많이 부족해요. 근성장 효율 40%';
   const {tickets}=streakInfo();
-  $('#cheatCard').innerHTML=L.cheat?`<h2>치팅데이 사용 중</h2><p class="mut">이 날은 연속 기록이 끊기지 않아.</p><button class="danger" id="cheatOff">치팅데이 취소 (치팅권 돌려받기)</button>`:`<h2>치팅데이</h2><p class="mut">5일 연속 운동을 기록하면 1장. 쓴 날은 운동을 쉬어도 연속 기록이 이어져. 보유 ${tickets}장</p><button class="cheat" id="cheatOn" style="width:100%;${tickets>0?'':'opacity:.45'}" ${tickets>0?'':'disabled'}>이 날 치팅데이 쓰기</button>`;
+  $('#cheatCard').innerHTML=L.cheat?`<h2>치팅데이 사용 중</h2><p class="mut">이 날은 연속 기록이 끊기지 않아요.</p><button class="danger" id="cheatOff">치팅데이 취소 (치팅권 돌려받기)</button>`:`<h2>치팅데이</h2><p class="mut">5일 연속 운동을 기록하면 1장을 받아요. 쓴 날은 운동을 쉬어도 연속 기록이 이어져요. 보유 ${tickets}장</p><button class="cheat" id="cheatOn" style="width:100%;${tickets>0?'':'opacity:.45'}" ${tickets>0?'':'disabled'}>이 날 치팅데이 쓰기</button>`;
 }
 let cmpA=null,cmpB=null;
 let selMode=false;const SEL=new Set();
 function renderAlbum(){updSel();
   const list=sorted().reverse();
-  if(!list.length){$('#album').innerHTML='<div class="emptyA">아직 사진이 없어.<br>첫 사진이 "처음" 사진이 돼.</div>';$('#cmpCard').style.display='none';return}
+  if(!list.length){$('#album').innerHTML='<div class="emptyA">아직 사진이 없어요.<br>첫 사진이 "처음" 사진이 돼요.</div>';$('#cmpCard').style.display='none';return}
   let html='',cur='';
   for(const p of list){const mon=p.date.slice(0,7);if(mon!==cur){if(cur)html+='</div>';const[y,m]=mon.split('-');html+=`<div class="mon">${y}년 ${+m}월</div><div class="grid">`;cur=mon}
     html+=`<button data-view="${p.id}" class="${selMode&&SEL.has(p.id)?'picked':''}" aria-label="${p.date} 사진" ${selMode?`aria-pressed="${SEL.has(p.id)}"`:''}><img src="${p.data}" alt="" loading="lazy"><span>${md(p.date)}</span>${S.P.profile===p.id&&!selMode?'<span class="star">프로필</span>':''}${selMode?`<span class="ck">${SEL.has(p.id)?'✓':''}</span>`:''}</button>`}
@@ -705,15 +705,15 @@ function renderDiet(){
   const foods=[$('#fC').value,$('#fP').value,$('#fF').value].filter(f=>f!=='없음'),g=plan(t,foods,veg);
   lastPlan=foods.map((f,i)=>[f,g[i]]).filter(x=>x[1]>0);if(veg>0)lastPlan.push(['야채',veg]);
   const tot=[0,0,0,0];
-  $('#dBody').innerHTML=lastPlan.map(([f,gr])=>{const v=FOOD[f];v.forEach((x,i)=>tot[i]+=x*gr/100);return`<tr><td>${f}</td><td class="g">${gr}g</td><td>${Math.round(v[0]*gr/100)}</td><td>${Math.round(v[1]*gr/100)}</td><td>${Math.round(v[2]*gr/100)}</td><td>${Math.round(v[3]*gr/100)}</td></tr>`}).join('')||'<tr><td colspan="6" class="mut">목표를 넣어줘</td></tr>';
+  $('#dBody').innerHTML=lastPlan.map(([f,gr])=>{const v=FOOD[f];v.forEach((x,i)=>tot[i]+=x*gr/100);return`<tr><td>${f}</td><td class="g">${gr}g</td><td>${Math.round(v[0]*gr/100)}</td><td>${Math.round(v[1]*gr/100)}</td><td>${Math.round(v[2]*gr/100)}</td><td>${Math.round(v[3]*gr/100)}</td></tr>`}).join('')||'<tr><td colspan="6" class="mut">목표를 넣어 주세요</td></tr>';
   const d=i=>{const x=Math.round(tot[i]-t[i]);return Math.abs(x)<=2?'':` <span class="diff">(${x>0?'+':''}${x})</span>`};
   $('#dFoot').innerHTML=`<tr><td>합계</td><td></td><td>${Math.round(tot[0])}${d(0)}</td><td>${Math.round(tot[1])}${d(1)}</td><td>${Math.round(tot[2])}${d(2)}</td><td>${Math.round(tot[3])}</td></tr>`;
   const off=[0,1,2].some(i=>Math.abs(tot[i]-t[i])>5);
-  $('#dNote').textContent=off?'고른 음식 조합으로는 목표에 딱 맞출 수 없어서 가장 가깝게 맞췄어. 괄호는 목표와의 차이야. 지방 음식을 바꾸거나 야채 양을 조절해봐.':'목표에 거의 맞췄어. 양은 5g 단위로 반올림했어.';
+  $('#dNote').textContent=off?'고른 음식 조합으로는 목표에 딱 맞출 수 없어서 가장 가깝게 맞췄어요. 괄호는 목표와의 차이예요. 지방 음식을 바꾸거나 야채 양을 조절해 보세요.':'목표에 거의 맞췄어요. 양은 5g 단위로 반올림했어요.';
 }
 ['#tC','#tP','#tF','#fV'].forEach(q=>$(q).addEventListener('input',renderDiet));['#fC','#fP','#fF'].forEach(q=>$(q).addEventListener('change',renderDiet));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pre]');if(!b)return;const p=PRESETS[+b.dataset.pre];$('#tC').value=p[1];$('#tP').value=p[2];$('#tF').value=p[3];renderDiet()});
-$('#dAdd').addEventListener('click',()=>{if(!lastPlan.length)return toast('먼저 목표를 넣어줘');const m=$('#dMeal').value;lastPlan.forEach(([f,g])=>day(TODAY).meals.push({meal:m,food:f,g}));touch();toast(`오늘 ${m}에 ${lastPlan.length}가지 음식을 넣었어`)});
+$('#dAdd').addEventListener('click',()=>{if(!lastPlan.length)return toast('먼저 목표를 넣어 주세요');const m=$('#dMeal').value;lastPlan.forEach(([f,g])=>day(TODAY).meals.push({meal:m,food:f,g}));touch();toast(`오늘 ${m}에 ${lastPlan.length}가지 음식을 넣었어요`)});
 renderDiet();
 
 $('#titleBtn').addEventListener('click',()=>{$('#titleSheet').classList.add('on');$('#titleClose').focus()});
@@ -743,7 +743,7 @@ async function loadFriends(){
     CHEER_IN=[];cin.forEach(x=>CHEER_IN.push(x.data().fromName||'친구'));
     CHATS={};const cd=await Promise.all(FR.map(f=>fs.collection('chats').doc(pairId(UID,f.uid)).get().catch(()=>null)));cd.forEach((d,i)=>{if(d&&d.exists)CHATS[FR[i].uid]=d.data()});
     frLoaded=true;
-  }catch(e){toast('친구 정보를 못 불러왔어. 보안 규칙을 새로 넣었는지 확인해줘')}
+  }catch(e){toast('친구 정보를 불러오지 못했어요. 보안 규칙을 새로 넣었는지 확인해 주세요')}
   frBusy=false;renderFriends();
 }
 function subOf(u){if(u.todayKey===TODAY&&u.todayDone)return'오늘 오운완'+(u.todayText?' · '+u.todayText:'');return`아직 · ${u.streak||0}일 연속`}
@@ -753,11 +753,11 @@ function renderFriends(){try{updDot()}catch(e){}
     return`<div class="fr"><button class="avb" data-pv="${esc(u.uid)}" aria-label="${esc(u.nickname||'')} 프로필 크게 보기">${avHtml(u)}</button><div class="nm"><strong>${esc(u.nickname||'')}<span class="chip">${esc(titleOf(u.level||1))}</span></strong><span>${esc(subOf(u))}</span></div>
     <button class="ibtn${on?' on':''}" data-cheer="${esc(u.uid)}" aria-label="${on?'오늘 응원함':'응원하기'}" ${on?'disabled':''}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H4v-9h3zM7 11l4-7c1.7 0 2.6 1.3 2.2 3L12.6 10H19a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.8 20H7"/></svg></button>
     <button class="ibtn" data-chat="${esc(u.uid)}" aria-label="채팅하기" style="position:relative"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z"/></svg>${unread(u.uid)?'<span class="dot"></span>':''}</button>
-    <button class="ibtn" data-unf="${esc(u.uid)}" aria-label="친구 삭제" style="width:36px;color:var(--mut)">✕</button></div>`}).join(''):'<p class="mut">아직 친구가 없어. 위에서 닉네임으로 찾아봐.</p>';
+    <button class="ibtn" data-unf="${esc(u.uid)}" aria-label="친구 삭제" style="width:36px;color:var(--mut)">✕</button></div>`}).join(''):'<p class="mut">아직 친구가 없어요. 위에서 닉네임으로 찾아보세요.</p>';
   $('#reqCard').style.display=REQ_IN.length?'':'none';
-  $('#reqList').innerHTML=REQ_IN.map(r=>`<div class="fr"><div class="av">${esc((r.fromName||'?')[0])}</div><div class="nm"><strong>${esc(r.fromName||'')}</strong><span>친구 요청을 보냈어</span></div><button class="sbtn" style="background:var(--acc);color:#121212" data-acc="${esc(r.from)}">수락</button><button class="sbtn off" data-rej="${esc(r.id)}">거절</button></div>`).join('');
+  $('#reqList').innerHTML=REQ_IN.map(r=>`<div class="fr"><div class="av">${esc((r.fromName||'?')[0])}</div><div class="nm"><strong>${esc(r.fromName||'')}</strong><span>친구 요청을 보냈어요</span></div><button class="sbtn" style="background:var(--acc);color:#121212" data-acc="${esc(r.from)}">수락</button><button class="sbtn off" data-rej="${esc(r.id)}">거절</button></div>`).join('');
   $('#cheerCard').style.display=CHEER_IN.length?'':'none';
-  $('#cheerTxt').textContent=CHEER_IN.length?`${CHEER_IN.join(', ')}님이 응원했어 · +${Math.min(50,CHEER_IN.length*5)} XP`:'';
+  $('#cheerTxt').textContent=CHEER_IN.length?`${CHEER_IN.join(', ')}님이 응원했어요 · +${Math.min(50,CHEER_IN.length*5)} XP`:'';
   const mk=monday(),me={uid:UID,nickname:S.P.name,level:xpInfo(TODAY).lv,weekXp:pubStats().weekXp,weekKey:mk,streak:streakInfo().run,me:true};
   const all=[me,...FR].map(u=>({...u,wx:u.weekKey===mk?(u.weekXp||0):0})).sort((a,b)=>b.wx-a.wx);
   $('#rankList').innerHTML=all.map((u,i)=>`<div class="rk${u.me?' me':''}"><span class="rn${i<3?' gold':''}">${i+1}</span><div class="rx"><strong>${esc(u.nickname||'')}${u.me?' (나)':''}</strong><span>Lv.${u.level||1} · ${u.streak||0}일 연속</span></div><em>${u.wx.toLocaleString()} XP</em></div>`).join('');
@@ -767,22 +767,22 @@ async function searchNick(){
   try{const r=await fs.collection('nicknames').orderBy(firebase.firestore.FieldPath.documentId()).startAt(q).endAt(q+'').limit(10).get();
     const out=[];r.forEach(x=>{const d=x.data();if(d.uid!==UID)out.push(d)});
     $('#fRes').innerHTML=out.length?out.map(d=>{const isF=FR.some(f=>f.uid===d.uid),sent=REQ_OUT.has(d.uid),inc=REQ_IN.some(x=>x.from===d.uid);
-      return`<div class="fr"><div class="av">${esc((d.name||'?')[0])}</div><div class="nm"><strong>${esc(d.name)}</strong></div>${isF?'<button class="sbtn off" disabled>친구</button>':inc?`<button class="sbtn" style="background:var(--acc);color:#121212" data-acc="${esc(d.uid)}">수락</button>`:sent?'<button class="sbtn off" disabled>요청됨</button>':`<button class="sbtn" data-req="${esc(d.uid)}">추가</button>`}</div>`}).join(''):'<p class="mut">그 닉네임은 없어</p>';
-  }catch(e){$('#fRes').innerHTML='<p class="mut">검색에 실패했어</p>'}
+      return`<div class="fr"><div class="av">${esc((d.name||'?')[0])}</div><div class="nm"><strong>${esc(d.name)}</strong></div>${isF?'<button class="sbtn off" disabled>친구</button>':inc?`<button class="sbtn" style="background:var(--acc);color:#121212" data-acc="${esc(d.uid)}">수락</button>`:sent?'<button class="sbtn off" disabled>요청됨</button>':`<button class="sbtn" data-req="${esc(d.uid)}">추가</button>`}</div>`}).join(''):'<p class="mut">그 닉네임은 없어요</p>';
+  }catch(e){$('#fRes').innerHTML='<p class="mut">검색에 실패했어요</p>'}
 }
 $('#fqBtn').addEventListener('click',searchNick);$('#fq').addEventListener('keydown',e=>{if(e.key==='Enter')searchNick()});
 $('#fRefresh').addEventListener('click',loadFriends);
 document.addEventListener('click',async e=>{
   const ft=e.target.closest('[data-ft]');if(ft){document.querySelectorAll('[data-ft]').forEach(b=>b.classList.toggle('on',b===ft));$('#fList').style.display=ft.dataset.ft==='list'?'':'none';$('#fChat').style.display=ft.dataset.ft==='chat'?'':'none';$('#fRank').style.display=ft.dataset.ft==='rank'?'':'none';if(ft.dataset.ft==='chat')renderChatList();return}
   const rq=e.target.closest('[data-req]');if(rq){const to=rq.dataset.req;rq.disabled=true;
-    try{await fs.collection('requests').doc(UID+'_'+to).set({from:UID,to,fromName:S.P.name,ts:Date.now()});REQ_OUT.add(to);rq.textContent='요청됨';rq.classList.add('off');toast('친구 요청을 보냈어')}catch(err){rq.disabled=false;toast('요청 실패')}return}
+    try{await fs.collection('requests').doc(UID+'_'+to).set({from:UID,to,fromName:S.P.name,ts:Date.now()});REQ_OUT.add(to);rq.textContent='요청됨';rq.classList.add('off');toast('친구 요청을 보냈어요')}catch(err){rq.disabled=false;toast('요청에 실패했어요')}return}
   const ac=e.target.closest('[data-acc]');if(ac){const from=ac.dataset.acc;ac.disabled=true;
-    try{await fs.collection('friendships').doc(pairId(UID,from)).set({users:[UID,from].sort(),since:Date.now()});fs.collection('requests').doc(from+'_'+UID).delete().catch(()=>{});toast('친구가 됐어!');$('#fRes').innerHTML='';await loadFriends()}catch(err){ac.disabled=false;toast('수락 실패')}return}
+    try{await fs.collection('friendships').doc(pairId(UID,from)).set({users:[UID,from].sort(),since:Date.now()});fs.collection('requests').doc(from+'_'+UID).delete().catch(()=>{});toast('친구가 됐어요!');$('#fRes').innerHTML='';await loadFriends()}catch(err){ac.disabled=false;toast('수락에 실패했어요')}return}
   const rj=e.target.closest('[data-rej]');if(rj){try{await fs.collection('requests').doc(rj.dataset.rej).delete()}catch(err){}REQ_IN=REQ_IN.filter(r=>r.id!==rj.dataset.rej);renderFriends();return}
   const ch=e.target.closest('[data-cheer]');if(ch){const to=ch.dataset.cheer;ch.disabled=true;
-    try{await fs.collection('cheers').doc(`${UID}_${to}_${TODAY}`).set({from:UID,to,fromName:S.P.name,day:TODAY,ts:Date.now()});MYCHEER.add(to);renderFriends();toast('응원을 보냈어! 친구는 +5 XP')}catch(err){ch.disabled=false;toast('응원 실패')}return}
+    try{await fs.collection('cheers').doc(`${UID}_${to}_${TODAY}`).set({from:UID,to,fromName:S.P.name,day:TODAY,ts:Date.now()});MYCHEER.add(to);renderFriends();toast('응원을 보냈어요! 친구는 +5 XP')}catch(err){ch.disabled=false;toast('응원에 실패했어요')}return}
   const uf=e.target.closest('[data-unf]');if(uf){const id=uf.dataset.unf,f=FR.find(x=>x.uid===id);
-    ask('친구 삭제',`'${f?f.nickname:''}'님을 친구에서 삭제하시겠습니까? 대화와 응원 기록도 볼 수 없게 됩니다.`,async()=>{try{await fs.collection('friendships').doc(pairId(UID,id)).delete();FR=FR.filter(x=>x.uid!==id);renderFriends();toast('친구를 삭제했어')}catch(err){toast('삭제 실패')}});return}
+    ask('친구 삭제',`'${f?f.nickname:''}'님을 친구에서 삭제하시겠습니까? 대화와 응원 기록도 볼 수 없게 됩니다.`,async()=>{try{await fs.collection('friendships').doc(pairId(UID,id)).delete();FR=FR.filter(x=>x.uid!==id);renderFriends();toast('친구를 삭제했어요')}catch(err){toast('삭제에 실패했어요')}});return}
 });
 
 
@@ -800,12 +800,12 @@ function openChat(uid){
   if(chatUnsub)chatUnsub();
   chatUnsub=fs.collection('chats').doc(pairId(UID,uid)).collection('messages').orderBy('ts').limitToLast(100).onSnapshot(sn=>{
     const ms=[];sn.forEach(d=>{const x=d.data({serverTimestamps:'estimate'});ms.push({...x,t:x.ts&&x.ts.toMillis?x.ts.toMillis():Date.now()})});renderChat(ms)},
-    ()=>{$('#chatMs').innerHTML='<p class="mut" style="text-align:center">대화를 못 불러왔어. 보안 규칙을 새로 넣었는지 확인해줘</p>'});
+    ()=>{$('#chatMs').innerHTML='<p class="mut" style="text-align:center">대화를 불러오지 못했어요. 보안 규칙을 새로 넣었는지 확인해 주세요</p>'});
 }
 function renderChat(ms){
   const cl=chatWith&&CHATS[chatWith.uid]?(CHATS[chatWith.uid]['clear_'+UID]||0):0;ms=ms.filter(m=>m.t>cl);
   let html='',lastDay='';
-  if(!ms.length)html='<p class="mut" style="text-align:center">첫 메시지를 보내봐!</p>';
+  if(!ms.length)html='<p class="mut" style="text-align:center">첫 메시지를 보내 보세요!</p>';
   for(const m of ms){const dk=fmt(new Date(m.t));if(dk!==lastDay){html+=`<div class="day">${dk===TODAY?'오늘':md(dk)}</div>`;lastDay=dk}
     const me=m.from===UID;
     html+=`<div class="bub ${me?'me':'them'}${m.type==='workout'?' wk':''}">${m.type==='workout'?'<b>오늘 운동 공유</b>':''}${esc(m.text||'')}</div><div class="tm${me?' me':''}">${hhmm(m.t)}</div>`}
@@ -818,7 +818,7 @@ async function sendMsg(text,type){
   try{await ref.collection('messages').add({from:UID,text,type:type||'text',ts:firebase.firestore.FieldValue.serverTimestamp()});
     const meta={users:[UID,chatWith.uid].sort(),lastText:text.slice(0,60),lastFrom:UID,lastTs:Date.now()};CHATS[chatWith.uid]={...(CHATS[chatWith.uid]||{}),...meta};
     ref.set(meta,{merge:true}).catch(()=>{});
-  }catch(e){toast('전송 실패. 친구 사이인지, 보안 규칙을 확인해줘')}
+  }catch(e){toast('전송에 실패했어요. 친구 사이인지, 보안 규칙을 확인해 주세요')}
 }
 function closeChat(){$('#chat').classList.remove('on');$('#chat').style.height='';$('#chat').style.top='';if(chatUnsub){chatUnsub();chatUnsub=null}if(chatWith)setRead(chatWith.uid,Date.now());chatWith=null;renderFriends()}
 $('#chatBack').addEventListener('click',closeChat);
@@ -852,7 +852,7 @@ let liveOn=false;
 function startLive(){
   if(liveOn||!UID)return;liveOn=true;let first1=true,first2=true;
   fs.collection('cheers').where('to','==',UID).where('day','==',TODAY).onSnapshot(sn=>{
-    if(!first1)sn.docChanges().forEach(ch=>{if(ch.type==='added'){const d=ch.doc.data();CH[TODAY]=(CH[TODAY]||0)+1;CHEER_IN.push(d.fromName||'친구');notify('응원 도착!',`${d.fromName||'친구'}님이 응원했어 · +5 XP`,()=>go('friends'));renderHome();renderFriends()}});
+    if(!first1)sn.docChanges().forEach(ch=>{if(ch.type==='added'){const d=ch.doc.data();CH[TODAY]=(CH[TODAY]||0)+1;CHEER_IN.push(d.fromName||'친구');notify('응원 도착!',`${d.fromName||'친구'}님이 응원했어요 · +5 XP`,()=>go('friends'));renderHome();renderFriends()}});
     first1=false},()=>{});
   fs.collection('chats').where('users','array-contains',UID).onSnapshot(sn=>{
     sn.docChanges().forEach(ch=>{const d=ch.doc.data(),other=(d.users||[]).find(u=>u!==UID);if(!other)return;CHATS[other]=d;
@@ -870,23 +870,23 @@ function renderChatList(){
     return`<div class="fr"><button data-chat="${esc(f.uid)}" style="flex:1;min-width:0;display:flex;gap:12px;align-items:center;background:none;padding:0;text-align:left;font-weight:400">${avHtml(f)}<div class="nm"><strong>${esc(f.nickname||'')}</strong><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap${un?';color:var(--ink);font-weight:700':''}">${c.lastFrom===UID?'나: ':''}${esc(c.lastText||'')}</span></div>
     <span style="display:grid;justify-items:end;gap:4px;flex:none;font-size:12px;color:var(--mut)">${whenTxt(c.lastTs)}${un?'<span style="width:10px;height:10px;border-radius:50%;background:#ff3b30;display:block"></span>':''}</span></button>
     <button class="ibtn" data-clr="${esc(f.uid)}" aria-label="대화 지우기" style="color:var(--mut)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></div>`}).join('')
-    :'<p class="mut">아직 대화가 없어. 친구 목록에서 말풍선 버튼을 눌러 대화를 시작해봐.</p>';
+    :'<p class="mut">아직 대화가 없어요. 친구 목록에서 말풍선 버튼을 눌러 대화를 시작해 보세요.</p>';
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-clr]');if(!b)return;const id=b.dataset.clr,f=FR.find(x=>x.uid===id);
   ask('대화 지우기',`'${f?f.nickname:''}'님과의 대화를 지우시겠습니까? 내 화면에서만 지워지며, 상대방 화면에는 그대로 남습니다.`,async()=>{
-    const t=Date.now();try{await fs.collection('chats').doc(pairId(UID,id)).set({['clear_'+UID]:t},{merge:true});CHATS[id]={...(CHATS[id]||{}),['clear_'+UID]:t};setRead(id,t);renderChatList();updDot();toast('대화를 지웠어')}catch(err){toast('지우기 실패')}})});
+    const t=Date.now();try{await fs.collection('chats').doc(pairId(UID,id)).set({['clear_'+UID]:t},{merge:true});CHATS[id]={...(CHATS[id]||{}),['clear_'+UID]:t};setRead(id,t);renderChatList();updDot();toast('대화를 지웠어요')}catch(err){toast('지우기에 실패했어요')}})});
 
 
 /* ---------- 앨범 선택 삭제 ---------- */
 function updSel(){$('#selBtn').textContent=selMode?'선택 끝':'선택';$('#selBar').classList.toggle('on',selMode&&$('#v-album').classList.contains('on'));$('#selN').textContent=`${SEL.size}장 선택`;$('#selDel').disabled=!SEL.size;$('#selDel').style.opacity=SEL.size?1:.5}
 const endSel=()=>{selMode=false;SEL.clear();renderAlbum()};
-$('#selBtn').addEventListener('click',()=>{if(!PH.length)return toast('지울 사진이 없어');selMode?endSel():(selMode=true,renderAlbum())});
+$('#selBtn').addEventListener('click',()=>{if(!PH.length)return toast('지울 사진이 없어요');selMode?endSel():(selMode=true,renderAlbum())});
 $('#selCancel').addEventListener('click',endSel);
 $('#selAll').addEventListener('click',()=>{if(SEL.size===PH.length)SEL.clear();else PH.forEach(p=>SEL.add(p.id));renderAlbum()});
 $('#selDel').addEventListener('click',()=>{const n=SEL.size;if(!n)return;
   ask('사진 삭제',`선택한 사진 ${n}장을 삭제하시겠습니까? 삭제한 사진은 되돌릴 수 없습니다.`,async()=>{
     const ids=[...SEL];const ok=await tx(st=>ids.forEach(id=>st.delete(id)));
-    if(!ok)return;PH=PH.filter(p=>!SEL.has(p.id));if(SEL.has(S.P.profile)){S.P.profile=null;save()}endSel();renderAll();toast(`사진 ${n}장을 지웠어`)})});
+    if(!ok)return;PH=PH.filter(p=>!SEL.has(p.id));if(SEL.has(S.P.profile)){S.P.profile=null;save()}endSel();renderAll();toast(`사진 ${n}장을 지웠어요`)})});
 
 
 /* ---------- 글꼴 ---------- */
@@ -894,7 +894,7 @@ const FONTS={base:null,round:'Gowun+Dodum',hand:'Poor+Story',cute:'Gaegu:wght@40
 const FAM={base:['"Noto Sans KR",system-ui,sans-serif','"Noto Sans KR",system-ui,sans-serif'],round:['"Gowun Dodum","Noto Sans KR",sans-serif','"Gowun Dodum","Noto Sans KR",sans-serif'],hand:['"Poor Story","Noto Sans KR",sans-serif','"Poor Story","Noto Sans KR",sans-serif'],cute:['Gaegu,"Noto Sans KR",sans-serif','Gaegu,"Noto Sans KR",sans-serif'],phone:['sans-serif','sans-serif']};
 function applyFont(k){if(!FAM[k])k='base';const r=document.documentElement.style;r.setProperty('--font',FAM[k][0]);r.setProperty('--hfont',FAM[k][1]);
   if(FONTS[k]&&!document.getElementById('f-'+k)){const l=document.createElement('link');l.id='f-'+k;l.rel='stylesheet';l.href=`https://fonts.googleapis.com/css2?family=${FONTS[k]}&display=swap`;document.head.appendChild(l)}
-  $('#pFont').value=k;$('#fontTip').textContent=k==='phone'?'폰 설정 글꼴(예: 애플 민트)은 삼성 인터넷 브라우저에서 열 때 주로 적용돼. 크롬에서는 기본 글꼴로 보일 수 있어.':'';}
+  $('#pFont').value=k;$('#fontTip').textContent=k==='phone'?'폰 설정 글꼴(예: 애플 민트)은 삼성 인터넷 브라우저에서 열 때 주로 적용돼요. 크롬에서는 기본 글꼴로 보일 수 있어요.':'';}
 let curFont='base';try{curFont=localStorage.getItem('avatar-font')||'base'}catch(e){}
 applyFont(curFont);
 $('#pFont').addEventListener('change',e=>{try{localStorage.setItem('avatar-font',e.target.value)}catch(err){}applyFont(e.target.value)});
@@ -917,7 +917,7 @@ box.addEventListener('wheel',e=>{e.preventDefault();cr.z*=e.deltaY<0?1.06:1/1.06
 $('#cZoom').addEventListener('input',e=>{if(!cr)return;cr.z=+e.target.value;clampCr();applyCr()});
 $('#cCancel').addEventListener('click',()=>{$('#crop').classList.remove('on');cr=null});
 $('#cSave').addEventListener('click',()=>{if(!cr)return;S.P.profile=cr.id;S.P.crop={id:cr.id,x:+cr.x.toFixed(2),y:+cr.y.toFixed(2),z:+cr.z.toFixed(3)};thumbFor=null;save();
-  $('#crop').classList.remove('on');cr=null;if(vid)$('#vProfile').textContent='위치 조정';renderAll();toast('프로필 사진을 맞췄어')});
+  $('#crop').classList.remove('on');cr=null;if(vid)$('#vProfile').textContent='위치 조정';renderAll();toast('프로필 사진을 맞췄어요')});
 
 
 /* ---------- 친구 프로필 크게 보기 ---------- */
@@ -945,14 +945,14 @@ let ADM=[],admFilter='all',admSel=null;
 async function checkAdmin(){try{await fs.collection('admin').doc('check').get();IS_ADMIN=true;$('#adminBtn').style.display=''}catch(e){IS_ADMIN=false}}
 const agoTxt=ts=>{if(!ts||!ts.toMillis)return'접속 기록 없음';const m=Math.round((Date.now()-ts.toMillis())/60000);return m<1?'방금 접속':m<60?`${m}분 전 접속`:m<1440?`${Math.round(m/60)}시간 전 접속`:`${Math.round(m/1440)}일 전 접속`};
 async function loadAdmin(){if(!IS_ADMIN)return;$('#admList').innerHTML='<p class="mut">불러오는 중…</p>';
-  try{const r=await fs.collection('users').get();ADM=[];r.forEach(d=>ADM.push({uid:d.id,...d.data()}));renderAdmin()}catch(e){$('#admList').innerHTML='<p class="mut">불러오지 못했어. 보안 규칙을 확인해줘</p>'}}
+  try{const r=await fs.collection('users').get();ADM=[];r.forEach(d=>ADM.push({uid:d.id,...d.data()}));renderAdmin()}catch(e){$('#admList').innerHTML='<p class="mut">불러오지 못했어요. 보안 규칙을 확인해 주세요</p>'}}
 const doneToday=u=>u.todayKey===TODAY&&u.todayDone;
 function renderAdmin(){
   const act=ADM.filter(u=>u.nickname);const n=act.length,d=act.filter(doneToday).length,b=act.filter(u=>u.banned).length;
   $('#admSum').innerHTML=`<div><strong>${n}</strong><span>전체 회원</span></div><div><strong>${d}</strong><span>오늘 운동</span></div><div><strong>${n-d}</strong><span>오늘 안 함</span></div>`;
   let list=act.filter(u=>admFilter==='all'||(admFilter==='no'&&!doneToday(u)&&!u.banned)||(admFilter==='ban'&&u.banned));
   list.sort((a,b)=>(doneToday(a)-doneToday(b))||((b.streak||0)-(a.streak||0)));
-  $('#admList').innerHTML=list.length?list.map(u=>`<button class="adm-row" data-adm="${esc(u.uid)}">${avHtml(u)}<div class="nm"><strong>${esc(u.nickname)}${u.uid===UID?' (나)':''}</strong><span>Lv.${u.level||1} · ${u.streak||0}일 연속 · ${esc(agoTxt(u.updated))}</span><span>${esc(doneToday(u)?('오늘 '+(u.todayText||'운동 완료')):'오늘 아직 기록 없음')}</span></div>${u.banned?'<span class="tag ban">정지</span>':doneToday(u)?'<span class="tag ok">완료</span>':'<span class="tag no">아직</span>'}</button>`).join(''):'<p class="mut">해당하는 회원이 없어</p>';
+  $('#admList').innerHTML=list.length?list.map(u=>`<button class="adm-row" data-adm="${esc(u.uid)}">${avHtml(u)}<div class="nm"><strong>${esc(u.nickname)}${u.uid===UID?' (나)':''}</strong><span>Lv.${u.level||1} · ${u.streak||0}일 연속 · ${esc(agoTxt(u.updated))}</span><span>${esc(doneToday(u)?('오늘 '+(u.todayText||'운동 완료')):'오늘 아직 기록 없음')}</span></div>${u.banned?'<span class="tag ban">정지</span>':doneToday(u)?'<span class="tag ok">완료</span>':'<span class="tag no">아직</span>'}</button>`).join(''):'<p class="mut">해당하는 회원이 없어요</p>';
 }
 async function openAdm(uid){const u=ADM.find(x=>x.uid===uid);if(!u)return;admSel=u;
   $('#admName').textContent=u.nickname;$('#admInfo').textContent=`Lv.${u.level||1} · ${u.streak||0}일 연속 · 이번 주 ${(u.weekKey===monday()?u.weekXp||0:0).toLocaleString()} XP · ${agoTxt(u.updated)}`;
@@ -963,7 +963,7 @@ async function openAdm(uid){const u=ADM.find(x=>x.uid===uid);if(!u)return;admSel
       if(x){const w=(x.workouts||[]).map(w=>`${w.name} ${w.sets}세트`),c=(x.cardio||[]).map(c=>`${c.name} ${hm(c.min)}`);const {p}=nutri({meals:x.meals||[]});
         const parts=[...w,...c];if(x.cheat)parts.unshift('치팅데이');t=(parts.join(', ')||'운동 없음')+(x.meals&&x.meals.length?` · 단백질 ${Math.round(p)}g`:'')+(x.sleep!=null?` · 수면 ${x.sleep}h`:'')}
       h+=`<div class="adm-day"><b>${i===0?'오늘':md(d)}</b><span>${esc(t)}</span></div>`}
-    $('#admDays').innerHTML=h}catch(e){$('#admDays').innerHTML='<p class="mut">기록을 볼 수 없어. 보안 규칙을 확인해줘</p>'}
+    $('#admDays').innerHTML=h}catch(e){$('#admDays').innerHTML='<p class="mut">기록을 볼 수 없어요. 보안 규칙을 확인해 주세요</p>'}
   try{const ph=await fs.collection('users').doc(uid).collection('photos').where('date','>=',from).get();const a=[];ph.forEach(d=>a.push(d.data()));a.sort((x,y)=>x.date<y.date?1:-1);
     $('#admPh').innerHTML=a.length?a.map(p=>`<img src="${esc(p.data)}" alt="${esc(p.date)} 오운완">`).join(''):'<span class="mut">최근 7일 오운완 사진 없음</span>'}catch(e){}
 }
@@ -972,9 +972,9 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-adm]');if(
 $('#admX').addEventListener('click',()=>$('#admPv').classList.remove('on'));
 $('#admPv').addEventListener('click',e=>{if(e.target.id==='admPv')$('#admPv').classList.remove('on')});
 $('#admRefresh').addEventListener('click',loadAdmin);
-$('#admBan').addEventListener('click',()=>{const u=admSel;if(!u)return;if(u.uid===UID)return toast('내 계정은 정지할 수 없어');
+$('#admBan').addEventListener('click',()=>{const u=admSel;if(!u)return;if(u.uid===UID)return toast('내 계정은 정지할 수 없어요');
   ask(u.banned?'정지 해제':'계정 정지',u.banned?`'${u.nickname}'님의 정지를 해제하시겠습니까?`:`'${u.nickname}'님의 계정을 정지하시겠습니까? 정지되면 앱을 사용할 수 없습니다.`,async()=>{
-    try{await fs.collection('users').doc(u.uid).set({banned:!u.banned},{merge:true});u.banned=!u.banned;$('#admBan').textContent=u.banned?'정지 해제':'계정 정지';renderAdmin();toast(u.banned?'계정을 정지했어':'정지를 해제했어')}catch(err){toast('변경 실패. 보안 규칙을 확인해줘')}})});
+    try{await fs.collection('users').doc(u.uid).set({banned:!u.banned},{merge:true});u.banned=!u.banned;$('#admBan').textContent=u.banned?'정지 해제':'계정 정지';renderAdmin();toast(u.banned?'계정을 정지했어요':'정지를 해제했어요')}catch(err){toast('변경에 실패했어요. 보안 규칙을 확인해 주세요')}})});
 
 const renderAll=()=>{renderHome();renderLog();renderAlbum();renderMe()};
 
@@ -991,7 +991,7 @@ $('#vDate').addEventListener('change',e=>{const p=byId(vid);if(p&&e.target.value
 $('#vMemo').addEventListener('change',e=>{const p=byId(vid);if(p){p.memo=e.target.value.trim();upd()}});
 $('#vProfile').addEventListener('click',()=>{if(vid)openCrop(vid)});
 $('#vDel').addEventListener('click',async()=>{if(!delArmed){delArmed=true;$('#vDel').textContent='한 번 더 = 삭제';return}
-  const id=vid;PH=PH.filter(p=>p.id!==id);await tx(st=>st.delete(id));if(S.P.profile===id){S.P.profile=null;save()}closeV();toast('사진을 지웠어')});
+  const id=vid;PH=PH.filter(p=>p.id!==id);await tx(st=>st.delete(id));if(S.P.profile===id){S.P.profile=null;save()}closeV();toast('사진을 지웠어요')});
 
 /* ---------- 이벤트 ---------- */
 let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)}
@@ -1001,9 +1001,9 @@ let upDate=null,upProfile=false;
 const pick=(date,asProfile)=>{upDate=date;upProfile=asProfile;$('#fileIn').value='';$('#fileIn').click()};
 $('#fileIn').addEventListener('change',async e=>{const fs=[...e.target.files];if(!fs.length)return;
   const before=PH.length,n=await addFiles(fs,upDate);
-  if(!n)return toast('사진을 열 수 없어. 다른 사진으로 해줘');
+  if(!n)return toast('사진을 열 수 없어요. 다른 사진을 골라 주세요');
   const newest=PH.at(-1).id;if(!S.P.profile){S.P.profile=newest;save()}
-  renderAll();if(upProfile)openCrop(newest);toast(before===0?'첫 사진 등록! 이게 너의 "처음"이야':`${n}장 올렸어`)});
+  renderAll();if(upProfile)openCrop(newest);toast(before===0?'첫 사진 등록! 이 사진이 "처음" 사진이에요':`${n}장 올렸어요`)});
 $('#photo').addEventListener('click',()=>{const pp=profilePhoto();pp?openV(pp.id):pick(TODAY,true)});
 $('#quickShot').addEventListener('click',()=>pick(TODAY,true));
 $('#logShot').addEventListener('click',()=>pick(curDate,false));
@@ -1014,14 +1014,14 @@ $('#logDate').addEventListener('change',e=>{if(e.target.value){curDate=e.target.
 $('#exName').addEventListener('input',e=>{const k=EX[e.target.value.trim()];if(k)$('#exPart').value=k});
 $('#exPart').addEventListener('change',()=>{const pt=$('#exPart').value;$('#exOpts').innerHTML=Object.keys(EX).filter(k=>EX[k]===pt).map(k=>`<option value="${k}">`).join('')});
 function lvToast(lv0){const lv1=xpInfo(TODAY).lv;if(lv1<=lv0)return false;toast(`레벨 업! Lv.${lv1}`);return true}
-$('#exAdd').addEventListener('click',()=>{const n=$('#exName').value.trim(),s=+$('#exSets').value,pt=$('#exPart').value;if(!n||!(s>0))return toast('운동 이름과 세트 수를 적어줘');
+$('#exAdd').addEventListener('click',()=>{const n=$('#exName').value.trim(),s=+$('#exSets').value,pt=$('#exPart').value;if(!n||!(s>0))return toast('운동 이름과 세트 수를 적어 주세요');
   const before=streakInfo(),lv0=xpInfo(TODAY).lv;day(curDate).workouts.push({name:n,part:pt,sets:Math.min(50,Math.round(s))});$('#exName').value='';touch();
   const after=streakInfo(),part=PARTS[pt];
   if(lvToast(lv0)){}
   else if(after.tickets>before.tickets)toast('5일 연속 달성! 치팅권 1장 획득');
   else toast(part?`${n} ${s}세트! ${part}${((part.charCodeAt(part.length-1)-0xAC00)%28)?'이':'가'} 조금씩 단단해지는 중`:`${n} ${s}세트 기록 완료`);
 });
-$('#caAdd').addEventListener('click',()=>{const n=$('#caName').value.trim(),a=+$('#caAmt').value,u=$('#caUnit').value;if(!n||!(a>0))return toast('종목과 시간을 적어줘');
+$('#caAdd').addEventListener('click',()=>{const n=$('#caName').value.trim(),a=+$('#caAmt').value,u=$('#caUnit').value;if(!n||!(a>0))return toast('종목과 시간을 적어 주세요');
   const min=Math.min(1440,Math.round(u==='h'?a*60:a)),before=streakInfo(),lv0=xpInfo(TODAY).lv;day(curDate).cardio.push({name:n,min});$('#caName').value='';touch();
   if(!lvToast(lv0))toast(streakInfo().tickets>before.tickets?'5일 연속 달성! 치팅권 1장 획득':`${n} ${hm(min)}! 심장이 튼튼해지는 중`)});
 const newRow=(f='',g='')=>{const d=document.createElement('div');d.className='frow';d.innerHTML=`<input list="foodOpts" placeholder="음식 (예: 쌀밥)" aria-label="음식" value="${esc(f)}"><input type="number" min="1" placeholder="200" aria-label="그램" value="${esc(g)}"><span>g</span><button class="x" aria-label="이 줄 지우기">✕</button>`;
@@ -1030,23 +1030,23 @@ const resetRows=()=>{$('#foodRows').innerHTML='';newRow();newRow();newRow()};res
 $('#rowAdd').addEventListener('click',()=>newRow().querySelector('input').focus());
 $('#foodAdd').addEventListener('click',()=>{
   const rows=[...$('#foodRows').children].map(r=>{const[a,b]=r.querySelectorAll('input');return[a.value.trim(),+b.value]}).filter(([f,g])=>f&&g>0);
-  if(!rows.length)return toast('음식과 그램을 한 줄 이상 적어줘');
+  if(!rows.length)return toast('음식과 그램을 한 줄 이상 적어 주세요');
   const m=$('#mealNo').value,L=day(curDate);rows.forEach(([f,g])=>L.meals.push({meal:m,food:f,g:Math.round(g)}));
   const unk=rows.filter(([f])=>!FOOD[f]).length;resetRows();touch();
-  toast(`${m}에 ${rows.length}가지 기록 완료`+(unk?` · ${unk}가지는 목록에 없어서 대략 계산`:''))});
+  toast(`${m}에 ${rows.length}가지 기록 완료`+(unk?` · ${unk}가지는 목록에 없어서 대략 계산했어요`:''))});
 $('#sleep').addEventListener('change',e=>{const v=e.target.value;day(curDate).sleep=v===''?null:clamp(+v,0,16);touch()});
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
   const v=e.target.closest('[data-view]');if(v){if(selMode&&v.closest('#album')){const id=v.dataset.view;SEL.has(id)?SEL.delete(id):SEL.add(id);renderAlbum();return}openV(v.dataset.view);return}
   const d=e.target.closest('[data-del]');if(d){const t=d.dataset.del,L=day(curDate);(t[0]==='w'?L.workouts:t[0]==='c'?L.cardio:L.meals).splice(+t.slice(1),1);touch();return}
-  if(e.target.id==='cheatOn'){day(curDate).cheat=true;touch();toast('치팅데이 사용! 오늘은 맘껏 즐겨')}
+  if(e.target.id==='cheatOn'){day(curDate).cheat=true;touch();toast('치팅데이 사용! 오늘은 맘껏 즐기세요')}
   if(e.target.id==='cheatOff'){day(curDate).cheat=false;touch()}
 });
 $('#pSex').addEventListener('change',e=>{S.P.sex=e.target.value;touch()});
 
 ['#pH','#pW'].forEach(s=>$(s).addEventListener('change',e=>{const v=+e.target.value;if(!v)return;if(s==='#pH')S.P.height=clamp(v,130,210);else S.P.weight=clamp(v,35,180);touch()}));
-let armed=false;$('#reset').addEventListener('click',e=>{if(!armed){armed=true;e.target.textContent='한 번 더 누르면 운동·식사 기록이 지워져';setTimeout(()=>{armed=false;e.target.textContent='운동·식사 기록 모두 지우기'},4000);return}
-  S={sample:false,P:{...S.P},logs:{}};armed=false;e.target.textContent='운동·식사 기록 모두 지우기';save();renderAll();toast('기록을 모두 지웠어. 오늘부터 다시 시작!')});
+let armed=false;$('#reset').addEventListener('click',e=>{if(!armed){armed=true;e.target.textContent='한 번 더 누르면 운동·식사 기록이 지워져요';setTimeout(()=>{armed=false;e.target.textContent='운동·식사 기록 모두 지우기'},4000);return}
+  S={sample:false,P:{...S.P},logs:{}};armed=false;e.target.textContent='운동·식사 기록 모두 지우기';save();renderAll();toast('기록을 모두 지웠어요. 오늘부터 다시 시작!')});
 /* ---------- 로그인 · 닉네임 ---------- */
 const gate=(id,on)=>$('#'+id).classList.toggle('on',on);
 $('#gLogin').addEventListener('click',async()=>{$('#gErr').textContent='';const pv=new firebase.auth.GoogleAuthProvider();
@@ -1054,22 +1054,22 @@ $('#gLogin').addEventListener('click',async()=>{$('#gErr').textContent='';const 
 let nickFirst=true;
 function openNick(first,suggest){nickFirst=first;$('#nickIn').value=suggest||'';$('#nickErr').textContent='';$('#nickTitle').textContent=first?'닉네임 정하기':'닉네임 바꾸기';$('#nickCancel').style.display=first?'none':'';gate('nickGate',true);setTimeout(()=>$('#nickIn').focus(),50)}
 async function claimNick(n){
-  if(n.length<2||n.length>10)return'2~10자로 정해줘';if(/[\/.#$\[\]]/.test(n))return'/ . # $ [ ] 는 쓸 수 없어';
+  if(n.length<2||n.length>10)return'2~10자로 정해 주세요';if(/[\/.#$\[\]]/.test(n))return'/ . # $ [ ] 는 쓸 수 없어요';
   const key=n.toLowerCase(),ref=fs.collection('nicknames').doc(key);
   try{await fs.runTransaction(async t=>{const s=await t.get(ref);if(s.exists&&s.data().uid!==UID)throw new Error('taken');if(!s.exists)t.set(ref,{uid:UID,name:n})})}
-  catch(e){return e&&e.message==='taken'?'이미 누가 쓰는 닉네임이야. 다른 걸로 해줘':'확인에 실패했어. 인터넷 연결을 확인해줘'}
+  catch(e){return e&&e.message==='taken'?'이미 사용 중인 닉네임이에요. 다른 닉네임을 정해 주세요':'확인에 실패했어요. 인터넷 연결을 확인해 주세요'}
   const old=(S.P.name||'').toLowerCase();if(old&&old!==key)fs.collection('nicknames').doc(old).delete().catch(()=>{});
   S.P.name=n;save();return null;
 }
 $('#nickOk').addEventListener('click',async()=>{const b=$('#nickOk');b.disabled=true;const err=await claimNick($('#nickIn').value.trim());b.disabled=false;
-  if(err){$('#nickErr').textContent=err;return}gate('nickGate',false);renderAll();toast(nickFirst?`반가워, ${S.P.name}!`:'닉네임을 바꿨어')});
+  if(err){$('#nickErr').textContent=err;return}gate('nickGate',false);renderAll();toast(nickFirst?`반가워요, ${S.P.name}님!`:'닉네임을 바꿨어요')});
 $('#nickCancel').addEventListener('click',()=>gate('nickGate',false));
 $('#nickEdit').addEventListener('click',()=>openNick(false,S.P.name));
 $('#logout').addEventListener('click',async()=>{await auth.signOut();try{localStorage.removeItem(KEY)}catch(e){}location.reload()});
 auth.onAuthStateChanged(async u=>{
   if(!u){UID=null;gate('loading',false);gate('gate',true);return}
   UID=u.uid;gate('gate',false);gate('loading',true);
-  let hasNick=false;try{hasNick=await loadCloud()}catch(e){toast('기록을 불러오지 못했어. 인터넷 연결을 확인해줘')}
+  let hasNick=false;try{hasNick=await loadCloud()}catch(e){toast('기록을 불러오지 못했어요. 인터넷 연결을 확인해 주세요')}
   gate('loading',false);
   if(BANNED){gate('banned',true);return}
   renderAll();checkAdmin();
